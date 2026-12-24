@@ -205,7 +205,10 @@ const $=s=>document.querySelector(s), app=$('#app'), way=$('#way');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const name=(new URLSearchParams(location.search).get('p')||'dinner').replace(/[^a-z0-9-]/g,'');
+const QS=new URLSearchParams(location.search);
+const name=(QS.get('p')||'dinner').replace(/[^a-z0-9-]/g,'');
+/* Личная метка ссылки: по ней приёмник узнаёт, чья это ссылка. На экран не выводится; чьи метки — знает только приёмник. */
+const K=/^[A-Za-z0-9_-]{8,64}$/.test(QS.get('k')||'')?QS.get('k'):'';
 
 /* ---------- звук: всё синтезируется на месте, первый звук — на первом касании ---------- */
 const snd=(()=>{
@@ -371,8 +374,8 @@ function phrase(){                                                     // ито
   return t.charAt(0).toUpperCase()+t.slice(1)+'.'}
 const textOf=()=>F.head+'\n'+(F.line?phrase():lines().map(l=>'• '+l.label+': '+l.items.join(', ')).join('\n'));
 
-/* ---------- память прошлых заказов: только на её устройстве ---------- */
-const KEY='dlya-tebya:'+name;
+/* ---------- память прошлых заказов: только на её устройстве, у каждой метки ссылки своя ---------- */
+const KEY='dlya-tebya:'+name+(K?':'+K:'');
 const past=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 function remember(){try{const rec={at:new Date().toISOString(),ans,own};
   const rest=past().filter(o=>JSON.stringify([o.ans,o.own])!==JSON.stringify([ans,own]));
@@ -519,7 +522,8 @@ async function bill(dir){
 /* ---------- отправка ---------- */
 function order(){const o={};for(const l of lines()) o[l.label]=l.items;
   const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));
-  return {p:name,order:o,text:textOf(),id,at:new Date().toISOString()}}
+  const r={p:name,order:o,text:textOf(),id,at:new Date().toISOString()};if(K) r.k=K;
+  return r}
 async function post(body,onRetry){                                    // 8 секунд на попытку, один повтор; id тот же — приёмник не задвоит
   for(let k=0;k<2;k++){
     const c=new AbortController(), t=setTimeout(()=>c.abort(),SEND_TIMEOUT);
