@@ -176,7 +176,13 @@ main{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:ca
 </main>
 <script>
 /* Адрес приёмника заказов. Пустая строка — приёмника нет, заказ уходит её сообщением. Ключей на странице нет. */
-const ENDPOINT='';
+let ENDPOINT='';
+/* Адрес приёмника меняется, поэтому лежит в файле рядом со страницей; файла нет или он пуст — заказ уходит её сообщением. */
+async function findEndpoint(){
+  try{const r=await fetch('endpoint.json?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
+    const d=await r.json();if(d&&/^https:\/\/[a-z0-9.-]+$/.test(d.url)) ENDPOINT=d.url+'/order'}
+  catch(e){}}
+findEndpoint();
 const SEND_TIMEOUT=8000;
 
 (async()=>{
@@ -426,7 +432,7 @@ async function post(body,onRetry){                                    // 8 се�
       const j=r.ok?await r.json():null;clearTimeout(t);
       if(j&&j.ok===true) return true}
     catch(e){clearTimeout(t)}
-    if(k===0){onRetry();await sleep(700)}
+    if(k===0){onRetry();await Promise.all([sleep(700),findEndpoint()])}   // адрес мог смениться: перед повтором читаем его заново
   }
   return false}
 async function send(){
