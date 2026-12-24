@@ -4,27 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4c6cc">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <title>Для тебя</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#f4c6cc;--deep:#ecaab5;--wine:#4a0e24;--tomato:#e3371e;--butter:#ffe08a;--paper:#fff9f1;--soft:#4a0e24a6;
-  --spring:cubic-bezier(.3,1.5,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
+/* Ночь, сливки, пламя: чёрный стол, свет одной свечи. Бумага (чек, записка) — светлые вещи на чёрном, на ней своя тушь. */
+:root{--night:#000;--cream:#f3e9da;--dim:#f3e9dab8;--flame:#f4b04a;--ember:#e0683f;--paper:#f6eee0;--ink:#1c1410;--soft:#5e5148;--sienna:#9c3f17;
+  --hair:#f3e9da2e;--spring:cubic-bezier(.3,1.5,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--pink);color:var(--wine);font:400 17px/1.45 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;transition:background-color .6s var(--ease),color .6s var(--ease)}
-body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .05 0 0 0 0 .14 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body.night{background:#3a0a1c;color:var(--pink)}
-h1,h2{font-family:"Yeseva One",Georgia,"Times New Roman",serif;font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.005em}
-h1{font-size:clamp(35px,10.4vw,46px);line-height:1.02}
-h2{font-size:clamp(29px,8.4vw,36px);line-height:1.06}
+html{height:100%;-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font:400 17px/1.45 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.32;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .86 0 0 0 0 .7 0 0 0 .5 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* когда заказ ушёл, в комнате теплеет */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.1s var(--ease);
+  background:radial-gradient(120% 62% at 50% 22%,#6a3a0c 0,#2a1505 42%,#000 78%)}
+body.night::after{opacity:.7}
+h1,h2{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(40px,11.8vw,52px);line-height:.98}
+h2{font-size:clamp(34px,9.6vw,42px);line-height:1}
 p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
-.hand{font:500 23px/1.12 Caveat,"Segoe Script",cursive;color:var(--tomato)}
-main{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 22px 0;display:flex;flex-direction:column}
+.hand{font:500 23px/1.12 Caveat,"Segoe Script",cursive;color:var(--flame)}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 22px 0;display:flex;flex-direction:column}
 #app{flex:1;display:flex;flex-direction:column}
 .scr{flex:1;display:flex;flex-direction:column;padding-bottom:calc(22px + env(safe-area-inset-bottom));animation:pagein .34s var(--ease) backwards}
 .back .scr{animation-name:pageback}
@@ -34,35 +39,37 @@ main{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:ca
 @keyframes pageback{from{opacity:0;transform:translateX(-26px)}}
 @keyframes pageout{to{opacity:0;transform:translateX(-18px)}}
 @keyframes pageoutb{to{opacity:0;transform:translateX(18px)}}
-:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:6px}
 
 /* путь: мышка бежит по строчке */
 .way{display:flex;align-items:center;gap:12px;height:30px;margin-bottom:14px;visibility:hidden}
 .way.on{visibility:visible}
-.way .line{position:relative;flex:1;height:2px;border-radius:2px;background:#4a0e2433}
-.way .line i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px;background:var(--wine);transition:width .6s var(--ease)}
-.way .run{position:absolute;top:-15px;left:0;width:28px;height:26px;margin-left:-14px;transition:left .6s var(--ease)}
-.way .run svg{display:block;width:100%;height:100%}
+.way .line{position:relative;flex:1;height:2px;border-radius:2px;background:var(--hair)}
+.way .line i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px;background:var(--flame);transition:width .6s var(--ease)}
+.way .run{position:absolute;top:-21px;left:0;width:36px;height:24px;margin-left:-22px;transition:left .6s var(--ease)}
+.way .run svg{display:block;width:100%;height:100%;overflow:visible}
 .way.go .run svg{animation:trot .3s 2}
 @keyframes trot{50%{transform:translateY(-4px) rotate(-8deg)}}
-.way span{font:700 21px/1 Caveat,cursive;color:var(--tomato);min-width:3.4em;text-align:right}
+.way span{font:700 21px/1 Caveat,cursive;color:var(--flame);min-width:3.4em;text-align:right}
 
 /* кнопки */
-.btn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 22px;border-radius:17px;background:var(--wine);color:var(--paper);font-weight:600;font-size:18px;line-height:1.15;text-align:center;transition:transform .12s,background-color .3s;overflow:hidden}
-.btn::after{content:"";position:absolute;inset:5px;border:1.5px solid #ffe08a4d;border-radius:12px;pointer-events:none}
-.btn:active{transform:translateY(2px) scale(.985)}
-.btn.line{background:none;color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}
-.btn.line::after{display:none}
+.btn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 22px;border-radius:16px;background:var(--cream);color:#0b0806;font-weight:600;font-size:18px;line-height:1.15;text-align:center;transition:transform .12s,background-color .3s;overflow:hidden}
+.btn:active{transform:translateY(2px) scale(.985);background:#fff8ea}
+.btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f3e9da80}
+.btn.line:active{background:#f3e9da1a}
 .btn.rnd{flex:0 0 58px;padding:0}
 .btn.rnd svg{width:22px;height:22px}
 .btn[disabled]{pointer-events:none}
-.btn.busy::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,#fff0 0 14px,#ffffff1c 14px 28px);background-size:200% 100%;animation:stripes 1.1s linear infinite}
+.btn.busy::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,#0000 0 14px,#1c14101f 14px 28px);background-size:200% 100%;animation:stripes 1.1s linear infinite}
+.btn.line.busy::before{background-image:repeating-linear-gradient(110deg,#0000 0 14px,#f3e9da24 14px 28px)}
 @keyframes stripes{to{background-position:-61px 0}}
-.night .btn{background:var(--pink);color:var(--wine)}
-.night .btn::after{border-color:#4a0e2433}
-.night .btn.line{background:none;color:var(--pink);box-shadow:inset 0 0 0 2px #f4c6cc88}
-.foot{position:sticky;bottom:0;z-index:3;margin:auto -22px 0;padding:22px 22px calc(8px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(#f4c6cc00,var(--pink) 30%)}
+.foot{position:sticky;bottom:0;z-index:3;margin:auto -22px 0;padding:22px 22px calc(8px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(#0000,#000 30%)}
 .scr:has(.foot){padding-bottom:0}
+
+/* свет свечи за главным предметом экрана */
+.dish::before,.pet::before{content:"";position:absolute;z-index:-1;left:50%;top:54%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,#f4b04a38,#f4b04a14 46%,#f4b04a00)}
+.dish::before{width:min(190%,100vw)}   /* блюдо стоит по центру: свет не шире экрана, иначе телефон даёт сдвинуть страницу вбок */
 
 /* обложка */
 .cover{justify-content:space-between}
@@ -77,80 +84,88 @@ main{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:ca
 @keyframes steam{from{stroke-dashoffset:84;opacity:0}30%{opacity:.7}to{stroke-dashoffset:0;opacity:0}}
 .peek{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(34px) scale(.5);opacity:0;transition:transform .65s .2s var(--spring),opacity .2s .2s}
 .bite{position:absolute;font-size:38px;line-height:1;opacity:0;transform:scale(.2);transition:transform .55s var(--spring),opacity .25s}
-.bite:nth-of-type(1){left:2%;top:36%;transition-delay:.42s}.bite:nth-of-type(2){right:0;top:22%;transition-delay:.52s}.bite:nth-of-type(3){left:17%;top:1%;transition-delay:.62s}
+.bite:nth-of-type(1){left:0;top:40%;transition-delay:.42s}.bite:nth-of-type(2){right:-2%;top:20%;transition-delay:.52s}.bite:nth-of-type(3){left:14%;top:-4%;transition-delay:.62s}
 .open .lid{transform:translate(54px,-58px) rotate(38deg);opacity:0}
 .open .steam{opacity:0;transition:opacity .2s}
 .open .peek{transform:none;opacity:1}
 .open .bite{opacity:1;transform:rotate(-10deg)}.open .bite:nth-of-type(2){transform:rotate(12deg)}.open .bite:nth-of-type(3){transform:rotate(4deg)}
 .cover .txt{animation:rise .5s .45s var(--ease) backwards}
-.cover .txt p{margin-top:12px;max-width:20em}
+.cover .txt p{margin-top:14px;max-width:20em;color:var(--dim)}
 .cover .acts{display:flex;flex-direction:column;gap:12px;margin-top:20px;animation:rise .5s .6s var(--ease) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
 @keyframes blink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.1)}}
-.last{position:relative;display:block;width:100%;text-align:left;padding:13px 60px 14px 16px;border-radius:4px;background:var(--paper);transform:rotate(-1.2deg);box-shadow:0 10px 22px -14px #4a0e24aa;transition:transform .15s}
+.last{position:relative;display:block;width:100%;text-align:left;padding:13px 60px 14px 16px;border-radius:4px;background:var(--paper);color:var(--ink);transform:rotate(-1.2deg);box-shadow:0 0 34px -8px #f4b04a40;transition:transform .15s}
 .last:active{transform:rotate(-1.2deg) scale(.98)}
-.last small{display:block;font:700 21px/1.1 Caveat,cursive;color:var(--tomato)}
+.last small{display:block;font:700 21px/1.1 Caveat,cursive;color:var(--sienna)}
 .last span{display:block;margin-top:3px;font-size:15px;line-height:1.3}
-.last b{display:block;margin-top:8px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--tomato)}
+.last b{display:block;margin-top:8px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--sienna)}
 .last svg{position:absolute;right:14px;top:50%;width:34px;height:34px;margin-top:-17px}
 
 /* вопрос с убегающим «нет» */
 .ask{justify-content:center}
-.ask .pet{width:min(52vw,200px);margin:0 0 14px -6px}
-.ask .pet svg{display:block;width:100%;height:auto;overflow:visible}
-.spikes{transform-box:fill-box;transform-origin:50% 55%}
+.pet{position:relative}
+.ask .pet{width:min(58vw,226px);margin:0 0 10px -10px}
+.pet svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.spikes{transform-box:fill-box;transform-origin:50% 62%}
 .puff .spikes{animation:puff .45s var(--spring)}
-@keyframes puff{40%{transform:scale(1.13) rotate(5deg)}}
+.puff svg{animation:hop .45s var(--spring)}
+@keyframes puff{40%{transform:scale(1.1) rotate(4deg)}}
+@keyframes hop{40%{transform:translateY(-7px) rotate(-2.5deg)}}
 .ask .hand{margin-top:10px;font-size:26px}
 .pair{position:relative;display:flex;gap:12px;margin-top:26px;min-height:170px;align-items:flex-start}
 #no{transition:transform .3s var(--spring)}
 
 /* страница меню */
-.q .hand{margin-top:8px;transform:rotate(-1.4deg);transform-origin:0 50%;max-width:16em}
+.q .hand{margin-top:10px;transform:rotate(-1.4deg);transform-origin:0 50%;max-width:16em}
 .menu{list-style:none;margin:16px -8px 0;padding:0}
 .menu li{animation:rise .34s var(--ease) backwards}
-.it{display:flex;align-items:center;gap:13px;width:100%;min-height:50px;padding:7px 8px;text-align:left;border-bottom:1.5px dotted #4a0e2440}
+.it{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:7px 8px;text-align:left;border-bottom:1px solid var(--hair)}
 .menu li:last-child .it{border-bottom:0}
 .it .e{flex:0 0 32px;font-size:25px;line-height:1;text-align:center;transition:transform .35s var(--spring)}
 .it .n{flex:1;font-weight:500;line-height:1.2}
 .it .tx{position:relative;display:inline-block;padding:2px 0}
 .it[aria-pressed=true] .e{transform:scale(1.22) rotate(-8deg)}
+.it[aria-pressed=true] .n{color:#fff8ea}
 .it:active .n{opacity:.6}
-.it.any .n{font:700 25px/1.05 Caveat,cursive;color:var(--tomato)}
+.it.any .n{font:700 25px/1.05 Caveat,cursive;color:var(--flame)}
 .it.any .e{font-size:0}
 .it.any .e svg{width:22px;height:22px}
 .pen{position:absolute;left:-17px;top:-7px;overflow:visible;pointer-events:none}
-.pen path{fill:none;stroke:var(--tomato);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .42s cubic-bezier(.4,0,.3,1)}
-.own{display:block;margin:20px 0 6px;font-size:15px;color:var(--soft)}
-.own input,.own textarea{display:block;width:100%;margin-top:2px;padding:6px 2px 7px;border:0;border-bottom:2px solid var(--wine);border-radius:0;background:none;color:var(--tomato);font:700 25px/1.2 Caveat,cursive;outline:0;resize:none;-webkit-appearance:none;appearance:none}
-.own textarea{background:repeating-linear-gradient(#0000 0 35px,#4a0e2440 35px 36.5px);line-height:36.5px;padding:0 2px;border-bottom:0;min-height:110px}
-.own ::placeholder{color:#4a0e2459;opacity:1}
-.own input:focus{border-bottom-color:var(--tomato)}
+.pen path{fill:none;stroke:var(--flame);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .42s cubic-bezier(.4,0,.3,1)}
+.own{display:block;margin:20px 0 6px;font-size:15px;color:var(--dim)}
+.own input,.own textarea{display:block;width:100%;margin-top:2px;padding:6px 2px 7px;border:0;border-bottom:1.5px solid #f3e9da80;border-radius:0;background:none;color:var(--flame);caret-color:var(--flame);font:700 25px/1.2 Caveat,cursive;outline:0;resize:none;-webkit-appearance:none;appearance:none}
+.own textarea{background:repeating-linear-gradient(#0000 0 35px,#f3e9da40 35px 36.5px);line-height:36.5px;padding:0 2px;border-bottom:0;min-height:110px}
+.own ::placeholder{color:#f3e9da8c;opacity:1}
+.own input:focus{border-bottom-color:var(--flame)}
+.own textarea:focus{background-image:repeating-linear-gradient(#0000 0 35px,#f4b04a99 35px 36.5px)}
 
 /* чек */
-.bill{position:relative;margin:18px 0 0;filter:drop-shadow(0 14px 16px #4a0e2433);animation:print 1s var(--ease) backwards;transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s}
-@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-18px)}to{clip-path:inset(0 0 -40px 0)}}
+.bill{position:relative;margin:18px 0 0;color:var(--ink);filter:drop-shadow(0 0 26px #f4b04a33);animation:print 1s var(--ease) backwards;transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-18px)}to{clip-path:inset(-40px -40px -60px -40px)}}
 .bill.gone{transform:translateY(-120vh) rotate(-7deg);opacity:.4}
-.billin{background:var(--paper);padding:18px 16px 14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%;padding-bottom:26px}
-.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--wine);font-weight:600}
+.billin{background:var(--paper);padding:18px 16px 14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100% repeat-x;padding-bottom:26px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:600}
 .bh span{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}
-.row{display:block;position:relative;width:100%;text-align:left;padding:10px 34px 10px 0;border-bottom:1.5px dotted #4a0e2440}
+.row{display:block;position:relative;width:100%;text-align:left;padding:10px 34px 10px 0;border-bottom:1.5px dotted #1c141055}
+.row:focus-visible{outline-color:var(--sienna);outline-offset:1px}
 .row dt{font-size:13px;color:var(--soft)}
 .row dd{margin:1px 0 0;font-weight:500;line-height:1.3}
-.row svg{position:absolute;right:2px;top:50%;width:18px;height:18px;margin-top:-9px;opacity:.75}
+.row svg{position:absolute;right:2px;top:50%;width:18px;height:18px;margin-top:-9px}
 .bill dl{margin:0}
-.bill .sig{margin-top:12px;text-align:right;font-size:25px;font-weight:700;transform:rotate(-2deg)}
+.bill .sig{margin-top:12px;text-align:right;font-size:25px;font-weight:700;transform:rotate(-2deg);color:var(--sienna)}
 .note{margin:26px 2px 0;transform:rotate(-1deg);transform-origin:0 50%}
-.state{min-height:1.2em;margin:10px 2px 0;font-size:15px;color:var(--soft)}
+.state{min-height:1.2em;margin:10px 2px 0;font-size:15px;color:var(--dim)}
 
 /* готово */
 .done{justify-content:center}
-.done .pet{width:min(50vw,190px);margin:0 0 18px -4px;animation:drop .8s var(--spring) backwards}
-.done .pet svg{display:block;width:100%;height:auto;overflow:visible}
-.done p.t{margin-top:14px;max-width:19em;opacity:.86}
+.done .pet{width:min(56vw,216px);margin:0 0 14px -8px;animation:drop .8s var(--spring) backwards}
+.done p.t{margin-top:14px;max-width:19em;color:var(--dim)}
+.wave{transform-box:fill-box;transform-origin:8% 92%}
+.done .wave{animation:wave .7s .7s ease-in-out 3}
+@keyframes wave{50%{transform:rotate(13deg)}}
 .road{position:relative;height:58px;margin:30px -22px 0;overflow:hidden}
-.road::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;background:repeating-linear-gradient(90deg,#f4c6cc 0 22px,#0000 22px 40px);animation:roll .5s linear infinite}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:repeating-linear-gradient(90deg,#f3e9da73 0 22px,#0000 22px 40px);animation:roll .5s linear infinite}
 @keyframes roll{to{background-position:40px 0}}
 .road b{position:absolute;bottom:9px;left:0;font-size:42px;line-height:1;font-weight:400;animation:ride 5s linear infinite}
 .road b i{display:block;font-style:normal;animation:bob .32s ease-in-out infinite alternate}
@@ -161,11 +176,11 @@ main{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:ca
 @keyframes float{to{transform:translateY(-115vh) rotate(50deg);opacity:0}}
 
 /* запасной путь */
-.hand2 .copy{margin:18px 0 0;padding:15px 16px;border-radius:4px;background:var(--paper);white-space:pre-wrap;font:400 15px/1.45 "Golos Text",system-ui,sans-serif;transform:rotate(-.6deg);box-shadow:0 10px 22px -14px #4a0e24aa;max-height:38vh;overflow:auto}
+.hand2 .copy{margin:18px 0 0;padding:15px 16px;border-radius:4px;background:var(--paper);color:var(--ink);white-space:pre-wrap;font:400 15px/1.45 "Golos Text",system-ui,sans-serif;transform:rotate(-.6deg);box-shadow:0 0 34px -8px #f4b04a40;max-height:38vh;overflow:auto}
 .hand2 .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
-.hand2 .t{margin-top:10px}
-.oops{justify-content:center}.oops p{margin-top:12px}
-@media (max-height:700px){h1{font-size:34px}.dish{width:min(58vw,220px)}.cover .who{font-size:27px}.ask .pet,.done .pet{width:150px}}
+.hand2 .t{margin-top:12px;color:var(--dim)}
+.oops{justify-content:center}.oops p{margin-top:12px;color:var(--dim)}
+@media (max-height:700px){h1{font-size:38px}.dish{width:min(58vw,220px)}.cover .who{font-size:27px}.ask .pet,.done .pet{width:164px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -229,38 +244,109 @@ const snd=(()=>{
   return (k,a)=>{try{if(on()) lib[k](a)}catch(e){}};
 })();
 
-/* ---------- рисунки ---------- */
-const INK='#4a0e24';
-const eyes=(x1,x2,y)=>`<g class="eyes" fill="${INK}" stroke="none"><ellipse cx="${x1}" cy="${y}" rx="4" ry="5.2"/><ellipse cx="${x2}" cy="${y}" rx="4" ry="5.2"/></g><g fill="#fff" stroke="none"><circle cx="${x1+1.4}" cy="${y-1.8}" r="1.3"/><circle cx="${x2+1.4}" cy="${y-1.8}" r="1.3"/></g>`;
-const G=`stroke="${INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"`;
-const mouseIn=`<circle cx="30" cy="34" r="22" fill="#fff9f1"/><circle cx="30" cy="35" r="11.5" fill="#f29aaa" stroke="none"/><circle cx="90" cy="34" r="22" fill="#fff9f1"/><circle cx="90" cy="35" r="11.5" fill="#f29aaa" stroke="none"/>
-<path d="M60 31c23 0 37 16 37 36 0 22-19 36-37 36S23 89 23 67c0-20 14-36 37-36z" fill="#fff9f1"/>
-<circle cx="37" cy="79" r="6" fill="#f29aaa" opacity=".55" stroke="none"/><circle cx="83" cy="79" r="6" fill="#f29aaa" opacity=".55" stroke="none"/>
-${eyes(46,74,65)}<ellipse cx="60" cy="78" rx="5" ry="4" fill="#e3371e" stroke="none"/>
-<path d="M60 82v4M60 86c-3 4-8 4-10 0M60 86c3 4 8 4 10 0" fill="none" stroke-width="2.4"/>
-<path d="M31 84l-15-2M32 89l-13 5M89 84l15-2M88 89l13 5" fill="none" stroke-width="1.8"/>`;
-const mouse=`<svg viewBox="0 0 120 108"><g ${G}>${mouseIn}</g></svg>`;
-const hog=(()=>{let p='';const n=17;for(let i=0;i<n*2;i++){const a=Math.PI*(1.02+i/(n*2)*1.96)-Math.PI*.99,r=i%2?39:54+(i%3)*2;p+=(i?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(60+r*.94*Math.sin(a)).toFixed(1)}
-  return `<svg viewBox="0 0 120 116"><g ${G}><path class="spikes" d="${p}Z" fill="#8a2f4b"/>
-<circle cx="35" cy="50" r="8" fill="#ffe4cf"/><circle cx="85" cy="50" r="8" fill="#ffe4cf"/>
-<path d="M60 40c21 0 33 14 33 32s-15 30-33 30-33-12-33-30 12-32 33-32z" fill="#ffe4cf"/>
-<circle cx="40" cy="80" r="6" fill="#f29aaa" opacity=".6" stroke="none"/><circle cx="80" cy="80" r="6" fill="#f29aaa" opacity=".6" stroke="none"/>
-${eyes(47,73,67)}<ellipse cx="60" cy="79" rx="6.5" ry="5" fill="${INK}" stroke="none"/><path d="M52 88c4 4 12 4 16 0" fill="none" stroke-width="2.4"/></g></svg>`})();
-const monkey=`<svg viewBox="0 0 124 116"><g ${G}><circle cx="18" cy="58" r="14" fill="#b0604c"/><circle cx="18" cy="58" r="6.5" fill="#ffd9c2" stroke="none"/><circle cx="106" cy="58" r="14" fill="#b0604c"/><circle cx="106" cy="58" r="6.5" fill="#ffd9c2" stroke="none"/>
-<path d="M58 14c3-6 9-8 12-4" fill="none"/><circle cx="62" cy="58" r="42" fill="#b0604c"/>
-<path d="M62 44c5-9 28-9 28 8 0 8-4 12-7 15 6 6 5 31-21 31S35 73 41 67c-3-3-7-7-7-15 0-17 23-17 28-8z" fill="#ffd9c2" stroke="none"/>
-<circle cx="40" cy="76" r="6" fill="#f29aaa" opacity=".6" stroke="none"/><circle cx="84" cy="76" r="6" fill="#f29aaa" opacity=".6" stroke="none"/>
-${eyes(49,75,56)}<circle cx="58" cy="70" r="1.7" fill="${INK}" stroke="none"/><circle cx="66" cy="70" r="1.7" fill="${INK}" stroke="none"/>
-<path d="M48 79c7 10 21 10 28 0" fill="none" stroke-width="2.8"/></g></svg>`;
+/* ---------- рисунки: свет слева сверху, три тона, без чёрной обводки (страница чёрная) ---------- */
+const INK='#1a110d', LITE='#fff8ea';
+const eye=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r*1.13).toFixed(1)}" fill="${INK}"/><ellipse cx="${x}" cy="${(y+r*.38).toFixed(1)}" rx="${(r*.62).toFixed(1)}" ry="${(r*.5).toFixed(1)}" fill="#8a4a22"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.4).toFixed(1)}" r="${(r*.36).toFixed(1)}" fill="${LITE}"/><circle cx="${(x+r*.38).toFixed(1)}" cy="${(y+r*.46).toFixed(1)}" r="${(r*.15).toFixed(1)}" fill="${LITE}" opacity=".85"/>`;
+const eyes=(x1,x2,y,r)=>`<g class="eyes">${eye(x1,y,r)}${eye(x2,y,r)}</g>`;
+const blush=(x1,x2,y)=>`<ellipse cx="${x1}" cy="${y}" rx="10" ry="6.5" fill="#e8765a" opacity=".42"/><ellipse cx="${x2}" cy="${y}" rx="10" ry="6.5" fill="#e8765a" opacity=".42"/>`;
+const L=`fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+
+/* мышка */
+const mouseDefs=`<defs><radialGradient id="mF" cx=".36" cy=".26" r=".92"><stop offset="0" stop-color="#fdf9f1"/><stop offset=".58" stop-color="#e6dcd0"/><stop offset="1" stop-color="#b3a398"/></radialGradient>
+<linearGradient id="mB" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#d6cabd"/><stop offset="1" stop-color="#a39388"/></linearGradient>
+<linearGradient id="mE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6bba9"/><stop offset="1" stop-color="#bf7468"/></linearGradient></defs>`;
+const mEar=`<path d="M66 32C93 30 112 53 107 81 103 106 80 118 57 110 34 101 22 78 31 55 37 41 50 33 66 32Z" fill="url(#mB)"/><path d="M66 47C85 46 97 62 94 80 91 95 76 103 61 98 46 93 39 77 44 63 48 53 56 47 66 47Z" fill="url(#mE)"/><path d="M52 60C60 52 74 52 82 60" ${L} stroke="#fbd5c6" stroke-width="3" opacity=".6"/>`;
+const mouseHead=`<g transform="rotate(-5 120 150)">${mEar}<g transform="matrix(-1 0 0 1 240 0)">${mEar}</g>
+<path d="M120 76C153 76 179 96 183 126L196 133 185 143C180 164 153 179 120 179 87 179 60 164 55 143L44 133 57 126C61 96 87 76 120 76Z" fill="url(#mF)"/>
+<path d="M92 152L54 144M92 157L52 158M94 162L58 172M148 152L186 144M148 157L188 158M146 162L182 172" ${L} stroke="${LITE}" stroke-width="1.6" opacity=".75"/>
+<ellipse cx="120" cy="154" rx="29" ry="19" fill="#fffdf7"/>
+${blush(80,160,150)}
+<path d="M84 112Q93 104 104 109M136 109Q147 104 156 112" ${L} stroke="#9a897d" stroke-width="2.6"/>
+${eyes(95,145,129,10.5)}
+<rect x="115.500" y="158" width="9" height="8" rx="2.4" fill="#fff"/>
+<path d="M120 153V158M120 158C116 164 108 163 106 157M120 158C124 164 132 163 134 157" ${L} stroke="${INK}" stroke-width="2.3"/>
+<path d="M111 144Q120 139 129 144 127 153 120 154 113 153 111 144Z" fill="#e8806a"/><ellipse cx="117" cy="145.500" rx="3.200" ry="1.600" fill="#ffd3c4" opacity=".9"/></g>`;
+const mouse=`<svg viewBox="0 0 240 240">${mouseDefs}
+<path d="M152 214C192 226 224 204 213 174 207 159 188 164 193 179" ${L} stroke="#d99483" stroke-width="5.500"/>
+<clipPath id="mK"><path d="M93 168C75 186 73 214 93 223L147 223C167 214 165 186 147 168Z"/></clipPath><path d="M93 168C75 186 73 214 93 223L147 223C167 214 165 186 147 168Z" fill="url(#mB)"/>
+<ellipse cx="120" cy="204" rx="25" ry="20" fill="#fbf5ea"/>
+<ellipse cx="120" cy="178" rx="44" ry="13" fill="#5e5148" opacity=".3" clip-path="url(#mK)"/>
+<ellipse cx="97" cy="224" rx="14" ry="6.500" fill="#e9a493"/><ellipse cx="143" cy="224" rx="14" ry="6.500" fill="#e9a493"/>
+${mouseHead}
+<path d="M104 184C98 188 100 197 108 197 115 197 117 189 112 185Z" fill="#f3b9a8"/><path d="M136 184C142 188 140 197 132 197 125 197 123 189 128 185Z" fill="#f3b9a8"/>
+</svg>`;
+/* бегунок на строке пути: та же мышка сбоку */
+const runner=`<svg viewBox="0 0 60 40"><path d="M11 27C3 28 0 19 6 14" ${L} stroke="#d99483" stroke-width="2.400"/>
+<path d="M9 28C9 16 21 9 34 11 44 12.500 53 19 58 27 53 31 46 32 39 32L14 32C11 32 9 30.500 9 28Z" fill="#efe6da"/>
+<circle cx="36" cy="10" r="8" fill="#d6cabd"/><circle cx="36.500" cy="10.500" r="4.600" fill="#e9a493"/>
+<circle cx="47" cy="20" r="2.100" fill="${INK}"/><circle cx="57.500" cy="27" r="2.300" fill="#e8806a"/>
+<path d="M18 33.500h7M38 33.500h7" ${L} stroke="#e9a493" stroke-width="3.200"/></svg>`;
+
+/* ёжик */
+const hog=(()=>{
+  const ring=(rx,ry,n,len,seed)=>{let d='';const a0=Math.PI*.72,a1=Math.PI*2.28;
+    for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;d+=(i?'L':'M')+(120+rx*Math.cos(a)).toFixed(1)+' '+(132+ry*Math.sin(a)).toFixed(1);
+      if(i<n){const m=a+(a1-a0)/n*.5,k=len*(1+.22*Math.sin(i*2.4+seed));d+='L'+(120+(rx+k)*Math.cos(m)).toFixed(1)+' '+(132+(ry+k)*Math.sin(m)).toFixed(1)}}
+    return d+`L${(120+rx*.5).toFixed(1)} 221L${(120-rx*.5).toFixed(1)} 221Z`};
+  let tk='';for(let i=0;i<9;i++){const a=Math.PI*(1.14+i*.09),c=Math.cos(a),q=Math.sin(a),r=50+(i%2)*7;tk+=`M${(120+r*c).toFixed(1)} ${(134+r*q).toFixed(1)}L${(120+(r+11)*c).toFixed(1)} ${(134+(r+11)*q).toFixed(1)}`}
+  let fr='M56 138C56 80 184 80 184 138';
+  for(let i=0;i<=10;i++){const x=184-128*i/10,t=(x-120)/64,y=104+t*t*30;fr+='L'+x.toFixed(1)+' '+(i%2?y+13:y).toFixed(1)}
+  return `<svg viewBox="0 0 240 240"><defs>
+<linearGradient id="hA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a3c"/><stop offset=".6" stop-color="#5a3625"/><stop offset="1" stop-color="#3a2118"/></linearGradient>
+<linearGradient id="hB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98056"/><stop offset="1" stop-color="#6b4330"/></linearGradient>
+<linearGradient id="hC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3ae7c"/><stop offset="1" stop-color="#96623f"/></linearGradient>
+<radialGradient id="hF" cx=".36" cy=".24" r=".95"><stop offset="0" stop-color="#fff0d8"/><stop offset=".6" stop-color="#f3d5ae"/><stop offset="1" stop-color="#cf9f72"/></radialGradient></defs>
+<g class="spikes"><path d="${ring(82,78,19,19,0)}" fill="url(#hA)"/><path d="${ring(70,66,17,15,1.7)}" fill="url(#hB)"/><path d="${tk}" fill="none" stroke="#e9bb8c" stroke-width="2.6" stroke-linecap="round" opacity=".5"/></g>
+<ellipse cx="94" cy="223" rx="15" ry="7" fill="#d9a877"/><ellipse cx="146" cy="223" rx="15" ry="7" fill="#d9a877"/>
+<clipPath id="hK"><path d="M82 176C72 194 76 218 96 223L144 223C164 218 168 194 158 176Z"/></clipPath><path d="M82 176C72 194 76 218 96 223L144 223C164 218 168 194 158 176Z" fill="url(#hF)"/>
+<ellipse cx="120" cy="180" rx="46" ry="12" fill="#a8683f" opacity=".34" clip-path="url(#hK)"/>
+<path d="M60 118C50 112 42 120 46 131 49 139 58 141 64 136Z" fill="#c98d5e"/><path d="M59 123C54 121 51 125 53 130 55 133 59 133 61 131Z" fill="#8a5237"/>
+<path d="M180 118C190 112 198 120 194 131 191 139 182 141 176 136Z" fill="#c98d5e"/><path d="M181 123C186 121 189 125 187 130 185 133 181 133 179 131Z" fill="#8a5237"/>
+<path d="M120 98C147 98 172 112 180 135L191 142 182 152C179 172 153 188 120 188 87 188 61 172 58 152L49 142 60 135C68 112 93 98 120 98Z" fill="url(#hF)"/>
+<path d="${fr}Z" fill="url(#hC)"/>
+<ellipse cx="120" cy="164" rx="27" ry="18" fill="#fff6e6"/>
+${blush(80,160,160)}
+${eyes(93,147,145,10.5)}
+<path d="M120 164V169M120 169C116 175 108 174 106 168M120 169C124 175 132 174 134 168" ${L} stroke="${INK}" stroke-width="2.400"/>
+<path d="M109 153Q120 146 131 153 130 164 120 165 110 164 109 153Z" fill="${INK}"/><ellipse cx="116" cy="154" rx="3.600" ry="1.800" fill="#fff" opacity=".55"/>
+<path d="M103 191C95 195 97 208 107 208 116 208 118 198 113 193Z" fill="#dba878"/><path d="M137 191C145 195 143 208 133 208 124 208 122 198 127 193Z" fill="#d39d6c"/><path d="M104.500 202V206.500M109.500 202.500V207M130.500 202.500V207M135.500 202V206.500" ${L} stroke="#a97148" stroke-width="1.500"/>
+</svg>`})();
+
+/* обезьянка */
+const monkey=`<svg viewBox="0 0 240 240"><defs>
+<radialGradient id="kF" cx=".34" cy=".24" r=".95"><stop offset="0" stop-color="#c98455"/><stop offset=".55" stop-color="#9c5d3b"/><stop offset="1" stop-color="#5e3423"/></radialGradient>
+<linearGradient id="kB" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#96593a"/><stop offset="1" stop-color="#5e3423"/></linearGradient>
+<radialGradient id="kS" cx=".38" cy=".25" r=".9"><stop offset="0" stop-color="#ffecd0"/><stop offset=".65" stop-color="#f3d2a8"/><stop offset="1" stop-color="#d7a678"/></radialGradient></defs>
+<path d="M96 220C60 232 22 212 30 176 34 157 57 156 58 173 59 184 48 187 43 180" ${L} stroke="#7d4830" stroke-width="9"/>
+<clipPath id="kK"><path d="M90 166C73 184 73 214 93 223L147 223C167 214 167 184 150 166Z"/></clipPath><path d="M90 166C73 184 73 214 93 223L147 223C167 214 167 184 150 166Z" fill="url(#kB)"/>
+<ellipse cx="120" cy="204" rx="25" ry="20" fill="url(#kS)"/>
+<ellipse cx="120" cy="174" rx="46" ry="13" fill="#2e170e" opacity=".3" clip-path="url(#kK)"/>
+<ellipse cx="97" cy="224" rx="15" ry="7" fill="#e6bd92"/><ellipse cx="143" cy="224" rx="15" ry="7" fill="#e6bd92"/>
+<path d="M94 176C81 183 75 193 78 203" ${L} stroke="#a3623f" stroke-width="15"/><path d="M71 206C71 199 86 199 86 206 86 215 71 215 71 206Z" fill="#f3d2a8"/>
+<g transform="rotate(4 120 150)">
+<path d="M58 84C42 80 30 92 33 108 36 123 50 130 62 124Z" fill="#9c5d3b"/><path d="M56 94C48 92 42 99 44 107 46 114 53 117 59 114Z" fill="#eec39a"/>
+<path d="M182 84C198 80 210 92 207 108 204 123 190 130 178 124Z" fill="#8a5035"/><path d="M184 94C192 92 198 99 196 107 194 114 187 117 181 114Z" fill="#e0b086"/>
+<path d="M120 42C161 42 188 69 188 104 188 124 180 139 169 150 157 161 141 167 120 167 99 167 83 161 71 150 60 139 52 124 52 104 52 69 79 42 120 42Z" fill="url(#kF)"/>
+<path d="M106 47C103 31 113 25 119 35 122 23 134 24 132 38 141 31 147 40 139 50Z" fill="#b87348"/>
+<path d="M120 80C128 66 153 64 163 81 172 97 166 113 156 121 169 131 167 151 150 159 139 164 101 164 90 159 73 151 71 131 84 121 74 113 68 97 77 81 87 64 112 66 120 80Z" fill="url(#kS)"/>
+<ellipse cx="120" cy="140" rx="33" ry="20" fill="#ffefd6"/>
+${blush(86,154,132)}
+<path d="M88 86Q99 77 110 83M130 83Q141 77 152 86" ${L} stroke="#5e3423" stroke-width="3"/>
+${eyes(100,140,102,10)}
+<ellipse cx="114.500" cy="127" rx="2.200" ry="2.800" fill="${INK}"/><ellipse cx="125.500" cy="127" rx="2.200" ry="2.800" fill="${INK}"/>
+<path d="M99 137Q120 162 141 137 120 144 99 137Z" fill="#4a1714" stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"/><path d="M110 148Q120 142 130 148 120 155 110 148Z" fill="#e8806a"/>
+</g>
+<g class="wave"><path d="M152 182C176 184 200 178 210 160" ${L} stroke="#8a5035" stroke-width="16"/>
+<g transform="rotate(16 213 148)"><path d="M205 142V129.500M211.500 141V126M218 141V127.500M224 143.500V133M203 152L194.500 146" ${L} stroke="#f3d2a8" stroke-width="6.600"/><path d="M201.500 141H226.500V151C226.500 159 221 163 214 163 207 163 201.500 159 201.500 151Z" fill="#f3d2a8"/><path d="M207 155Q214 159 221 155" ${L} stroke="#d7a678" stroke-width="1.800"/></g></g></svg>`;
 const PETS={mouse,hog,monkey};
 const ico={
   back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg>`,
-  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="#e3371e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20zM14.5 6l3 3"/></svg>`,
-  again:`<svg viewBox="0 0 34 34" fill="none" stroke="#e3371e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27.5 17a10.5 10.5 0 11-3.4-7.7"/><path d="M25 3.5v6.3h-6.3"/></svg>`,
-  spark:`<svg viewBox="0 0 24 24" fill="#e3371e"><path d="M12 1c.9 6.2 3.800 9.100 10 10-6.200.9-9.100 3.800-10 10-.9-6.200-3.800-9.100-10-10 6.200-.9 9.100-3.800 10-10z"/></svg>`,
+  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="#9c3f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20zM14.5 6l3 3"/></svg>`,
+  again:`<svg viewBox="0 0 34 34" fill="none" stroke="#9c3f17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27.5 17a10.5 10.5 0 11-3.4-7.7"/><path d="M25 3.5v6.3h-6.3"/></svg>`,
+  spark:`<svg viewBox="0 0 24 24" fill="#f4b04a"><path d="M12 1c.9 6.2 3.800 9.100 10 10-6.200.9-9.100 3.800-10 10-.9-6.200-3.800-9.100-10-10 6.200-.9 9.100-3.800 10-10z"/></svg>`,
   heart:c=>`<svg viewBox="0 0 24 24" width="100%" height="100%" fill="${c}"><path d="M12 21C5 15 2 11.500 2 7.800 2 5 4.200 3 6.800 3c2 0 3.600 1 5.200 3 1.600-2 3.200-3 5.200-3C19.800 3 22 5 22 7.800c0 3.700-3 7.200-10 13.200z"/></svg>`
 };
-way.querySelector('.run').innerHTML=mouse;
+way.querySelector('.run').innerHTML=runner;
 
 let C;
 try{const r=await fetch('p/'+name+'.json',{cache:'no-store'});if(!r.ok) throw 0;C=await r.json()}
@@ -307,7 +393,7 @@ async function show(html,cls,dir){
   if(old&&!calm){old.classList.add('out');await sleep(150)}
   app.innerHTML='<section class="scr '+(cls||'')+'">'+html+'</section>';scrollTo(0,0)}
 function night(on){document.body.classList.toggle('night',on);
-  document.querySelector('meta[name=theme-color]').content=on?'#3a0a1c':'#f4c6cc'}
+  document.querySelector('meta[name=theme-color]').content=on?'#1a0d03':'#000000'}
 function progress(){
   if(pos<0||pos>path.length){way.classList.remove('on');return}
   const p=Math.round((pos+1)/(path.length+1)*100);
@@ -326,14 +412,17 @@ async function cover(){
     memo=`<button class="last" id="rep"><small>${esc(c.last||'В прошлый раз')}, ${esc(day(last.at))}</small><span>${esc(head)}</span><b>${esc(c.repeat||'Повторить')}</b>${ico.again}</button>`}
   await show(`<p class="hand who">${esc(c.who)}</p>
   <div class="dish" id="dish"><svg viewBox="0 0 260 212" role="img" aria-label="${esc(c.title)}">
-    <g class="steam" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M104 40c-8-9 8-14 0-24s8-12 2-18"/><path d="M130 34c-8-9 8-14 0-24s8-12 2-18"/><path d="M156 40c-8-9 8-14 0-24s8-12 2-18"/></g>
-    <ellipse cx="130" cy="187" rx="118" ry="13" fill="#fff9f1" stroke="${INK}" stroke-width="3.4"/>
-    <g class="peek"><svg x="72" y="72" width="116" height="104" viewBox="0 0 120 108"><g ${G}>${mouseIn}</g></svg></g>
-    <path d="M22 186c20 9 196 9 216 0" fill="#fff9f1" stroke="none"/>
-    <g class="lid"><path d="M36 180a94 94 0 01188 0z" fill="#ffe08a" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M62 150a70 70 0 0144-50" fill="none" stroke="#fff9f1" stroke-width="7" stroke-linecap="round"/>
-      <path d="M130 86V70" stroke="${INK}" stroke-width="3.4"/><circle cx="130" cy="62" r="11" fill="#e3371e" stroke="${INK}" stroke-width="3.4"/></g>
-    <path d="M12 187c0 7 53 13 118 13s118-6 118-13" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+    <defs><linearGradient id="cL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a470c"/><stop offset=".2" stop-color="#e89f33"/><stop offset=".34" stop-color="#ffe6ad"/><stop offset=".5" stop-color="#f4b04a"/><stop offset=".8" stop-color="#b06c14"/><stop offset="1" stop-color="#5c3508"/></linearGradient>
+    <linearGradient id="cP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#cbbda6"/></linearGradient>
+    <radialGradient id="cK" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0c8"/><stop offset=".5" stop-color="#f4b04a"/><stop offset="1" stop-color="#8a520f"/></radialGradient></defs>
+    <g class="steam" fill="none" stroke="#f3e9da" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M104 40c-8-9 8-14 0-24s8-12 2-18"/><path d="M130 34c-8-9 8-14 0-24s8-12 2-18"/><path d="M156 40c-8-9 8-14 0-24s8-12 2-18"/></g>
+    <ellipse cx="130" cy="187" rx="118" ry="13" fill="url(#cP)"/><ellipse cx="130" cy="186" rx="94" ry="8" fill="#a8977d" opacity=".5"/>
+    <g class="peek"><svg x="55" y="70" width="150" height="118" viewBox="14 24 212 167">${mouseDefs}${mouseHead}</svg></g>
+    <path d="M12 187a118 13 0 00236 0l-24-1a94 8 0 01-188 0z" fill="url(#cP)"/>
+    <g class="lid"><path d="M36 180a94 94 0 01188 0z" fill="url(#cL)"/>
+      <path d="M66 152a68 68 0 0140-52" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M196 166a70 70 0 00-10-34" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+      <rect x="30" y="175" width="200" height="9" rx="4.500" fill="url(#cL)"/><rect x="30" y="181" width="200" height="3" rx="1.500" fill="#4a2a05" opacity=".45"/>
+      <rect x="126" y="70" width="8" height="18" fill="#b06c14"/><circle cx="130" cy="62" r="12" fill="url(#cK)"/></g>
   </svg>${bites}</div>
   <div class="txt"><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p></div>
   <div class="acts">${memo}<button class="btn" id="go">${esc(last?(c.fresh||c.button):c.button)}</button></div>`,'cover');
@@ -483,7 +572,7 @@ async function byHand(o,failed){                                       // зап
 }
 function hearts(){
   if(calm) return;
-  const cs=['#e3371e','#ffe08a','#f4c6cc'];
+  const cs=['#f4b04a','#e0683f','#f3e9da'];
   for(let i=0;i<14;i++){const e=document.createElement('span');e.className='heart';e.innerHTML=ico.heart(cs[i%3]);
     const s=14+Math.random()*20;e.style.cssText=`left:${Math.random()*92}vw;width:${s}px;height:${s}px;animation-duration:${3.2+Math.random()*3}s;animation-delay:${Math.random()*1.8}s`;
     document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}
