@@ -359,9 +359,16 @@ const F=C.final;
 
 /* ---------- состояние ---------- */
 let ans={}, own={}, path=[], pos=0, seen=new Set(), fix=false, busy=false;
-const stepOf=id=>C.steps.find(s=>s.id===id)||Object.assign({id},(C.branches||{})[id.slice(2)]);
+const baseStep=id=>C.steps.find(s=>s.id===id)||Object.assign({id},(C.branches||{})[id.slice(2)]);
+function byOpts(s){                                                     // варианты шага зависят от выбора в другом: у каждого места только своё меню
+  const src=C.steps.find(x=>x.id===s.by), out=[], had=new Set();
+  for(const o of (src&&src.options)||[]) if(o.sub&&(ans[src.id]||[]).includes(o.t))
+    for(const b of [].concat(o.sub)) for(const x of ((C.branches||{})[b]||{})[s.id]||[]) if(!had.has(x.t)){had.add(x.t);out.push(x)}
+  return out.length?out:s.options}
+const stepOf=id=>{const s=baseStep(id);return s&&s.by?Object.assign({},s,{options:byOpts(s)}):s};
 function plan(){path=[];
   for(const s of C.steps){path.push(s.id);
+    if(s.by&&ans[s.id]){const ok=new Set(byOpts(s).map(o=>o.t).concat(s.any||[]));ans[s.id]=ans[s.id].filter(x=>ok.has(x))}   // сменила место — чужое из выбора уходит
     for(const o of s.options||[]) if(o.sub&&(ans[s.id]||[]).includes(o.t))
       for(const b of [].concat(o.sub)) if(!path.includes('b:'+b)) path.push('b:'+b)}}   // уточнений у варианта может быть несколько, по порядку
 function lines(){plan();
