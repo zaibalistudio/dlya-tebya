@@ -160,16 +160,18 @@ function bill(){
   $('#back').onclick=()=>{pos=path.length-1;step()};
   $('#send').onclick=send;
 }
-async function send(){
-  const b=$('#send');b.disabled=true;b.textContent='Отправляю…';
-  const text=C.to+' '+(C.verb||'выбрала')+' ('+(C.title||name)+'):\n'+lines().map(l=>'• '+l[0]+': '+l[1]).join('\n');
-  let ok=false;
-  for(let i=0;i<2&&!ok;i++){try{const r=await fetch('https://ntfy.sh/'+C.box,{method:'POST',body:text});ok=r.ok}catch(e){}}
-  const f=C.final;bar.classList.remove('on');
-  if(ok){show(`<div class="big">${f.icon}</div><h1>${esc(f.title)}</h1><p class="hint">${esc(f.text)}</p>`,'done');party(f.fly)}
-  else{show(`<div class="big">📋</div><h2>Не получилось отправить само</h2><p class="hint">Интернет подвёл. Скопируй выбор и пришли его ${esc(C.from_dat||C.from)} сообщением — он всё увидит.</p>
-    <pre class="copy" id="txt">${esc(text)}</pre><div class="foot"><button class="btn" id="cp">Скопировать выбор</button></div>`,'done');
-    $('#cp').onclick=async()=>{try{if(navigator.share){await navigator.share({text})}else{await navigator.clipboard.writeText(text)}$('#cp').textContent='Скопировано'}catch(e){getSelection().selectAllChildren($('#txt'))}}}
+async function send(){          // страница ключей не знает: выбор уходит её же сообщением — через «Поделиться» телефона или Telegram
+  const f=C.final, text=f.head+'\n'+lines().map(l=>'• '+l[0]+': '+l[1]).join('\n');
+  const done=()=>{bar.classList.remove('on');
+    show(`<div class="big">${f.icon}</div><h1>${esc(f.title)}</h1><p class="hint">${esc(f.text)}</p>
+    <pre class="copy" id="txt" hidden>${esc(text)}</pre><div class="foot"><button class="btn soft" id="again">${esc(f.again)}</button></div>`,'done');
+    party(f.fly);$('#again').onclick=other};
+  const other=()=>{show(`<div class="big">📋</div><h2>${esc(f.again)}</h2><p class="hint">${esc(f.other)}</p><pre class="copy" id="txt">${esc(text)}</pre>
+    <div class="foot"><button class="btn soft" id="cp">Скопировать</button><button class="btn" id="tg">В Telegram</button></div>`,'done');
+    $('#tg').onclick=()=>{location.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent(text)};
+    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#cp').textContent='Скопировано'}catch(e){getSelection().selectAllChildren($('#txt'))}}};
+  if(navigator.share){try{await navigator.share({text});done()}catch(e){if(e&&e.name!=='AbortError') other()}}
+  else other();
 }
 function party(list){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
