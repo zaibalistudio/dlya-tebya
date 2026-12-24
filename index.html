@@ -273,11 +273,17 @@ let ans={}, own={}, path=[], pos=0, seen=new Set(), fix=false, busy=false;
 const stepOf=id=>C.steps.find(s=>s.id===id)||Object.assign({id},(C.branches||{})[id.slice(2)]);
 function plan(){path=[];
   for(const s of C.steps){path.push(s.id);
-    for(const o of s.options||[]) if(o.sub&&(ans[s.id]||[]).includes(o.t)) path.push('b:'+o.sub)}}
+    for(const o of s.options||[]) if(o.sub&&(ans[s.id]||[]).includes(o.t))
+      for(const b of [].concat(o.sub)) if(!path.includes('b:'+b)) path.push('b:'+b)}}   // уточнений у варианта может быть несколько, по порядку
 function lines(){plan();
   return path.map(id=>{const s=stepOf(id), v=(ans[id]||[]).slice();if(own[id]) v.push(own[id]);
     return v.length||!s.skip?{id,label:s.label||s.q,items:v.length?v:[s.empty||C.empty]}:null}).filter(Boolean)}
-const textOf=()=>F.head+'\n'+lines().map(l=>'• '+l.label+': '+l.items.join(', ')).join('\n');
+const low=t=>t.charAt(0).toLowerCase()+t.slice(1);
+function phrase(){                                                     // итог одной фразой: у шага своя связка (say), варианты из списка — со строчной
+  const t=lines().map(l=>{const s=stepOf(l.id), opt=new Set((s.options||[]).map(o=>o.t).concat(s.any||[]));
+    return (s.say!=null?s.say:l.label.toLowerCase()+': ')+l.items.map(x=>opt.has(x)&&!s.keep?low(x):x).join(', ')}).join('; ');
+  return t.charAt(0).toUpperCase()+t.slice(1)+'.'}
+const textOf=()=>F.head+'\n'+(F.line?phrase():lines().map(l=>'• '+l.label+': '+l.items.join(', ')).join('\n'));
 
 /* ---------- память прошлых заказов: только на её устройстве ---------- */
 const KEY='dlya-tebya:'+name;
