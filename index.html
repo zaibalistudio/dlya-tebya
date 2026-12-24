@@ -54,6 +54,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 
 /* кнопки */
 .btn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 22px;border-radius:16px;background:var(--cream);color:#0b0806;font-weight:600;font-size:18px;line-height:1.15;text-align:center;transition:transform .12s,background-color .3s;overflow:hidden}
+.btn.trk{flex:0 0 auto;text-decoration:none;background:var(--flame);color:#0b0806;box-shadow:0 0 34px -6px #f4b04a80;animation:rise .5s both}
 .btn:active{transform:translateY(2px) scale(.985);background:#fff8ea}
 .btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f3e9da80}
 .btn.line:active{background:#f3e9da1a}
@@ -197,7 +198,7 @@ async function findEndpoint(){
   try{const r=await fetch('endpoint.json?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
     const d=await r.json();if(d&&/^https:\/\/[a-z0-9.-]+$/.test(d.url)) ENDPOINT=d.url+'/order'}
   catch(e){}}
-findEndpoint();
+const EP=findEndpoint();
 const SEND_TIMEOUT=8000;
 
 (async()=>{
@@ -411,6 +412,17 @@ function progress(){
   way.querySelector('i').style.width=p+'%';way.querySelector('.run').style.left=p+'%';
   way.querySelector('span').textContent=pos<path.length?(pos+1)+' из '+path.length:''}
 
+/* «Где мой ужин»: ссылку отслеживания доставки знает только приёмник и отдаёт её по личной метке. Нет ссылки или метки — кнопки нет. */
+async function track(){
+  if(!K||!C.track) return;
+  await EP;if(!ENDPOINT) return;
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({p:'track',k:K}),cache:'no-store',credentials:'omit'});
+    const d=await r.json(), acts=document.querySelector('.cover .acts')||document.querySelector('.acts');
+    if(!d||!d.ok||!/^https:\/\/[a-z0-9.-]*glovo[a-z0-9.-]*\.[a-z]{2,}(\/|$)/i.test(d.url||'')||!acts||!$('#go')||$('#trk')) return;
+    const a=document.createElement('a');a.id='trk';a.className='btn trk';a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=C.track.button||'Где мой ужин';acts.prepend(a)}
+  catch(e){}}
+
 async function cover(){
   night(false);way.classList.remove('on');
   const c=C.cover, last=past()[0];
@@ -438,6 +450,7 @@ async function cover(){
   <div class="acts">${memo}<button class="btn" id="go">${esc(last?(c.fresh||c.button):c.button)}</button></div>`,'cover');
   const open=async()=>{if(busy) return;busy=true;snd('lid');$('#dish').classList.add('open');await sleep(calm?300:1500);busy=false;ask()};
   $('#dish').onclick=open;$('#go').onclick=open;
+  track();
   if(last) $('#rep').onclick=async()=>{if(busy) return;snd('yes');recall(last);fix=true;bill()};
 }
 
