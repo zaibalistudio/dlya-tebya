@@ -44,6 +44,13 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 /* путь: мышка бежит по строчке */
 .way{display:flex;align-items:center;gap:12px;height:30px;margin-bottom:14px;visibility:hidden}
 .way.on{visibility:visible}
+.way{margin-right:44px}
+/* домик: с любого экрана на обложку одним нажатием, всегда в одном углу */
+#home{position:fixed;z-index:6;top:calc(9px + env(safe-area-inset-top));right:max(12px,calc(50vw - 208px));width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#000000c7;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f3e9da55;transition:transform .12s}
+#home[hidden]{display:none}
+#home svg{width:21px;height:21px}
+#home:active{transform:scale(.92)}
+#home:focus-visible{border-radius:50%}
 .way .line{position:relative;flex:1;height:2px;border-radius:2px;background:var(--hair)}
 .way .line i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px;background:var(--flame);transition:width .6s var(--ease)}
 .way .run{position:absolute;top:-21px;left:0;width:36px;height:24px;margin-left:-22px;transition:left .6s var(--ease)}
@@ -102,6 +109,64 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .last span{display:block;margin-top:3px;font-size:15px;line-height:1.3}
 .last b{display:block;margin-top:8px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--sienna)}
 .last svg{position:absolute;right:14px;top:50%;width:34px;height:34px;margin-top:-17px}
+
+/* прошлые заказы: курьерские пакеты на полке */
+.cover.has .dish{width:min(50vw,190px)}
+.cover.has .txt p{margin-top:10px}
+.shelf{margin:0 -22px}
+.shelf .cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 22px}
+.shelf .cap span{font-size:13px;color:var(--dim)}
+.bags{display:flex;gap:10px;margin:0;padding:12px 22px 4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.bags::-webkit-scrollbar{display:none}
+.bag{display:block;flex:0 0 108px;width:108px;scroll-snap-align:center;text-align:center}
+.bag .pk{position:relative;display:block;height:120px;transition:transform .35s var(--spring)}
+.bag .pk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bag .hf,.bag .hd{transition:transform .35s var(--spring)}
+.bag .nm{position:absolute;left:10px;right:10px;top:46px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:700 15.5px/1.06 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.bag .dt{position:absolute;left:0;right:0;bottom:8px;font:700 16px/1 Caveat,cursive;color:var(--sienna)}
+.bag .rt,.bag .nt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bag .rt{margin-top:5px;font-size:11.5px;line-height:1.2;color:var(--dim)}
+.bag .nt{font:500 16px/1.1 Caveat,cursive;color:var(--flame)}
+.bag:active .pk{transform:scale(.96)}
+.bag.opening .pk{transform:translateY(-7px) scale(1.07) rotate(-2deg)}
+.bag.opening .hf{transform:translate(-5px,3px) rotate(-9deg)}
+.bag.opening .hd{transform:translate(5px,-4px) rotate(9deg)}
+.bag:focus-visible{outline-offset:1px}
+
+/* открытый пакет: его чек можно править и оценить */
+.bagtop{display:flex;align-items:center;gap:14px}
+.obag{flex:0 0 78px;animation:drop .6s var(--spring) backwards}
+.obag svg{display:block;width:100%;height:auto;overflow:visible}
+.obag .slip{animation:slip .7s .25s var(--ease) backwards}
+@keyframes slip{from{transform:translateY(26px);opacity:0}}
+.bagtop h2{font-size:clamp(26px,7.6vw,32px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bagtop .hand{margin-top:4px;font-size:21px}
+.sec{padding:9px 0 6px;border-bottom:1.5px dotted #1c141055}
+.sec dt{font-size:13px;color:var(--soft)}
+.sec dd{margin:0}
+.sec ul{list-style:none;margin:0;padding:0}
+.sec li{display:flex;align-items:center;gap:8px;min-height:40px}
+.sec li span{flex:1;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.sec .none{display:block;padding:5px 0 1px;color:var(--soft)}
+.x{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:50%;color:var(--sienna)}
+.x svg{width:18px;height:18px}
+.x:active{background:#9c3f1726}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding-right:6px;color:var(--sienna);font-weight:600;font-size:15px}
+.add svg{width:16px;height:16px}
+.bill .x:focus-visible,.bill .add:focus-visible{outline-color:var(--sienna);outline-offset:0}
+.rate{margin-top:28px}
+.rate>.hand{font-size:26px}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.rrow>span{font-weight:500}
+.stars{display:flex}
+.star{width:42px;height:42px;display:grid;place-items:center;color:#f3e9da59}
+.star svg{width:27px;height:27px}
+.star.on{color:var(--flame)}
+.star.on svg{fill:currentColor}
+.rate .own{margin-top:14px}
+.rate .btn{width:100%;margin-top:14px}
+.memo{margin-top:12px;font-size:21px;overflow-wrap:anywhere}
+.memo:empty{display:none}
 
 /* вопрос с убегающим «нет» */
 .ask{justify-content:center}
@@ -181,12 +246,16 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .hand2 .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .hand2 .t{margin-top:12px;color:var(--dim)}
 .oops{justify-content:center}.oops p{margin-top:12px;color:var(--dim)}
-@media (max-height:700px){h1{font-size:38px}.dish{width:min(58vw,220px)}.cover .who{font-size:27px}.ask .pet,.done .pet{width:164px}}
+@media (max-height:700px){.cover.has .dish{width:150px}h1{font-size:38px}.dish{width:min(58vw,220px)}.cover .who{font-size:27px}.ask .pet,.done .pet{width:164px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="bgK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dab6"/><stop offset=".55" stop-color="#d9b888"/><stop offset="1" stop-color="#b08455"/></linearGradient>
+<linearGradient id="bgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2614"/><stop offset="1" stop-color="#7a5632"/></linearGradient></defs></svg>
 <main>
+<button id="home" type="button" hidden aria-label="В главное меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 3.8l8.5 7.4"/><path d="M5.8 9.8V20h4.4v-5.6h3.600V20h4.4V9.8"/></svg></button>
 <div class="way" id="way" aria-hidden="true"><div class="line"><i></i><div class="run"></div></div><span></span></div>
 <div id="app"></div>
 </main>
@@ -202,7 +271,8 @@ const EP=findEndpoint();
 const SEND_TIMEOUT=8000;
 
 (async()=>{
-const $=s=>document.querySelector(s), app=$('#app'), way=$('#way');
+const $=s=>document.querySelector(s), app=$('#app'), way=$('#way'), home=$('#home');
+home.onclick=()=>location.reload();                                   // пока страница не загрузилась, домик открывает её заново
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -348,18 +418,31 @@ const ico={
   edit:`<svg viewBox="0 0 24 24" fill="none" stroke="#9c3f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20zM14.5 6l3 3"/></svg>`,
   again:`<svg viewBox="0 0 34 34" fill="none" stroke="#9c3f17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27.5 17a10.5 10.5 0 11-3.4-7.7"/><path d="M25 3.5v6.3h-6.3"/></svg>`,
   spark:`<svg viewBox="0 0 24 24" fill="#f4b04a"><path d="M12 1c.9 6.2 3.800 9.100 10 10-6.200.9-9.100 3.800-10 10-.9-6.200-3.800-9.100-10-10 6.200-.9 9.100-3.800 10-10z"/></svg>`,
+  x:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.800 5.800 6.400.9-4.600 4.500 1.100 6.300L12 17.300l-5.700 3 1.100-6.300L2.800 9.500l6.400-.9z"/></svg>`,
   heart:c=>`<svg viewBox="0 0 24 24" width="100%" height="100%" fill="${c}"><path d="M12 21C5 15 2 11.500 2 7.800 2 5 4.200 3 6.800 3c2 0 3.600 1 5.200 3 1.600-2 3.200-3 5.200-3C19.800 3 22 5 22 7.800c0 3.700-3 7.200-10 13.200z"/></svg>`
 };
 way.querySelector('.run').innerHTML=runner;
+/* курьерский бумажный пакет: закрытый (на полке) и открытый (над чеком). Только рисунок и название текстом, чужих логотипов нет. */
+const bagSvg=(()=>{let top='M9 28';for(let i=0;i<=20;i++) top+='L'+(9+i*4.4).toFixed(1)+' '+(i%2?23.5:28);
+  return `<svg viewBox="0 0 106 120" aria-hidden="true"><path class="hd" d="M36 30C36 5 72 5 72 30" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>
+<path d="${top}L102 116H4Z" fill="url(#bgK)"/><path d="M9 28H97l.6 11H8.400Z" fill="#7a5632" opacity=".26"/><path d="M83 39L86 116" stroke="#7a5632" stroke-width="1.2" opacity=".3"/><path d="M4 116H102" stroke="#7a5632" stroke-width="2" opacity=".35"/>
+<g class="hf"><path d="M31 35C31 9 75 9 75 35" fill="none" stroke="#f6e6c8" stroke-width="3.2" stroke-linecap="round"/><circle cx="31" cy="35" r="2.6" fill="#7a5632"/><circle cx="75" cy="35" r="2.6" fill="#7a5632"/></g></svg>`})();
+const openBag=`<svg viewBox="0 0 84 92" aria-hidden="true"><path d="M26 34C10 22 8 8 20 4" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/><path d="M58 34C74 22 76 8 64 4" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>
+<path d="M10 36L42 28 74 36 42 44Z" fill="url(#bgD)"/><g class="slip"><path d="M28 12H56V52H28Z" fill="#f6eee0"/><path d="M33 20H51M33 27H51M33 34H45" stroke="#9c3f17" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<path d="M10 36L42 44 74 36 78 88H6Z" fill="url(#bgK)"/><path d="M42 44V88" stroke="#7a5632" stroke-width="1.2" opacity=".3"/><path d="M6 88H78" stroke="#7a5632" stroke-width="2" opacity=".35"/></svg>`;
 
 let C;
 try{const r=await fetch('p/'+name+'.json',{cache:'no-store'});if(!r.ok) throw 0;C=await r.json()}
-catch(e){app.innerHTML='<section class="scr oops"><h2>Страница не открылась</h2><p>Проверь интернет и обнови её. Не поможет — напиши тому, кто прислал ссылку.</p></section>';return}
+catch(e){app.innerHTML='<section class="scr oops"><h2>Страница не открылась</h2><p>Проверь интернет и обнови её. Не поможет — напиши тому, кто прислал ссылку.</p></section>';home.hidden=false;return}
 document.title=C.title||'Для тебя';
 const F=C.final;
 
 /* ---------- состояние ---------- */
 let ans={}, own={}, path=[], pos=0, seen=new Set(), fix=false, busy=false;
+/* где она сейчас (at), куда вернуться с обложки (spot), открытый прошлый заказ (bag), отложенный черновик нового заказа (stash) */
+let at='cover', spot=null, bag=null, stash=null, leave=null;
 const baseStep=id=>C.steps.find(s=>s.id===id)||Object.assign({id},(C.branches||{})[id.slice(2)]);
 function byOpts(s){                                                     // варианты шага зависят от выбора в другом: у каждого места только своё меню
   const src=C.steps.find(x=>x.id===s.by), out=[], had=new Set();
@@ -385,7 +468,7 @@ const textOf=()=>F.head+'\n'+(F.line?phrase():lines().map(l=>'• '+l.label+': '
 /* ---------- память прошлых заказов: только на её устройстве, у каждой метки ссылки своя ---------- */
 const KEY='dlya-tebya:'+name+(K?':'+K:'');
 const past=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
-function remember(){try{const rec={at:new Date().toISOString(),ans,own};
+function remember(o){try{const rec={at:o.at,ans,own,id:o.id,place:placeOf({ans,own})};
   const rest=past().filter(o=>JSON.stringify([o.ans,o.own])!==JSON.stringify([ans,own]));
   localStorage.setItem(KEY,JSON.stringify([rec].concat(rest).slice(0,5)))}catch(e){}}
 function recall(o){ans={};own={};
@@ -394,7 +477,51 @@ function recall(o){ans={};own={};
   plan();for(const id in ans) if(!path.includes(id)) delete ans[id];
   for(const id in own) if(!path.includes(id)) delete own[id];
   seen=new Set(path)}
-const day=iso=>{try{return new Date(iso).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}catch(e){return ''}};
+const day=(iso,short)=>{try{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('ru-RU',{day:'numeric',month:short?'short':'long'})}catch(e){return ''}};
+const newId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+const some=()=>Object.values(ans).some(v=>v&&v.length)||Object.values(own).some(Boolean);
+const sig=()=>{plan();return JSON.stringify(path.map(id=>[id,ans[id]||[],own[id]||'']))};
+const dirty=()=>!!bag&&sig()!==bag.snap;
+
+/* ---------- название заведения на пакете и оценки ---------- */
+const MENU=C.menu&&typeof C.menu.place==='string'&&C.menu.place.trim()?C.menu.place.trim():'';
+const FOOD=!!C.menu||C.steps.some(s=>s.id==='food');                   // оценка только там, где еда
+const str=v=>typeof v==='string'?v.trim():'';
+function placeOf(o){                                                    // меню заведения → её слова на шаге «Откуда» → выбранные виды еды → название страницы
+  if(MENU) return MENU;
+  const a=o&&o.ans&&typeof o.ans==='object'?o.ans:{}, w=o&&o.own&&typeof o.own==='object'?o.own:{};
+  if(str(w.place)) return str(w.place);
+  const f=(Array.isArray(a.food)?a.food.map(String):[]).concat(str(w.food)||[]);
+  return f.length?f.join(', '):(str(o&&o.place)||C.title||'Заказ')}
+const named=o=>!!(MENU||str(o&&o.own&&o.own.place));                   // у заказа настоящее название, а не виды еды
+const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”„'’`.,!?()]/g,' ').replace(/\s+/g,' ').trim();
+const RKEY=KEY+':rates', QKEY='dlya-tebya:rateq';
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const okRate=r=>r&&typeof r==='object'&&r.food>=1&&r.food<=5&&r.service>=1&&r.service<=5?r:null;
+function rateFor(pl){const n=norm(pl), R=jget(RKEY,{});if(!n) return null;
+  if(okRate(R[n])) return R[n];
+  if(n.length>=4) for(const k in R) if(k.length>=4&&(k.includes(n)||n.includes(k))&&okRate(R[k])) return R[k];
+  return null}
+const remind=pl=>{const r=rateFor(pl);return r?`В прошлый раз: еда ${r.food}, доставка ${r.service}`+(r.note?` — „${r.note}“`:''):''};
+function saveRate(o,r){                                                // рядом с заказом, в память по заведению и в очередь на отправку
+  if(!o.id) o.id=newId();
+  o.rate=r;const pl=placeOf(o), a=past(), i=a.findIndex(x=>x&&(x.id===o.id||(!x.id&&x.at===o.at&&JSON.stringify(x.ans)===JSON.stringify(o.ans))));
+  if(i>=0){a[i].id=o.id;a[i].rate=r;jset(KEY,a)}
+  if(named(o)){const R=jget(RKEY,{});R[norm(pl)]=Object.assign({place:pl},r);
+    const ks=Object.keys(R);if(ks.length>40) ks.sort((x,y)=>String(R[x].at).localeCompare(String(R[y].at))).slice(0,ks.length-40).forEach(k=>delete R[k]);
+    jset(RKEY,R)}
+  const b={p:'rate',id:o.id,place:pl.slice(0,140),food:r.food,service:r.service,note:r.note,page:name};if(K) b.k=K;
+  const q=jget(QKEY,[]);jset(QKEY,(Array.isArray(q)?q:[]).filter(x=>x&&x.id!==b.id).concat(b).slice(-20));
+  flush()}
+let flushing=false;
+async function flush(){                                                // сбой сети — молча; очередь уйдёт при следующем открытии страницы
+  if(flushing) return;flushing=true;
+  try{await EP;if(!ENDPOINT) return;
+    for(let n=0;n<20;n++){const q=jget(QKEY,[]);if(!Array.isArray(q)||!q.length) break;
+      const body=JSON.stringify(q[0]);if(!await once(body)) break;
+      const now=jget(QKEY,[]);jset(QKEY,(Array.isArray(now)?now:[]).filter(x=>JSON.stringify(x)!==body))}}
+  catch(e){}finally{flushing=false}}
 
 /* ---------- экраны ---------- */
 async function show(html,cls,dir){
@@ -402,7 +529,18 @@ async function show(html,cls,dir){
   const old=app.firstElementChild;
   document.querySelectorAll('.heart').forEach(e=>e.remove());
   if(old&&!calm){old.classList.add('out');await sleep(150)}
-  app.innerHTML='<section class="scr '+(cls||'')+'">'+html+'</section>';scrollTo(0,0)}
+  app.innerHTML='<section class="scr '+(cls||'')+'">'+html+'</section>';scrollTo(0,0);
+  home.hidden=/^cover/.test(cls||'')}
+/* домой: ничего не отправляет. Начатый заказ остаётся — с обложки к нему ведёт «Вернуться к начатому». */
+function goHome(){
+  if(leave) leave();leave=null;
+  if(at==='done'){ans={};own={};seen=new Set();fix=false;spot=null;bag=null}
+  else if(bag&&!dirty()){bag=null;                                     // пакет только смотрела: возвращаем отложенный черновик
+    if(stash) ({ans,own,seen,spot,fix,pos}=stash);else{ans={};own={};seen=new Set();fix=false;spot=null}
+    stash=null}
+  else if(bag) stash=null;
+  cover('back')}
+home.onclick=()=>{if(busy) return;snd('pageb');goHome()};
 function night(on){document.body.classList.toggle('night',on);
   document.querySelector('meta[name=theme-color]').content=on?'#1a0d03':'#000000'}
 function progress(){
@@ -423,15 +561,16 @@ async function track(){
     a.textContent=C.track.button||'Где мой ужин';acts.prepend(a)}
   catch(e){}}
 
-async function cover(){
-  night(false);way.classList.remove('on');
-  const c=C.cover, last=past()[0];
+async function cover(dir){
+  night(false);way.classList.remove('on');at='cover';leave=null;
+  const c=C.cover, list=past().filter(o=>o&&typeof o==='object'&&o.ans&&typeof o.ans==='object'&&!Array.isArray(o.ans)).slice(0,5), last=list[0];
+  const draft=!!spot&&some();
   const bites=(Array.isArray(c.food)?c.food:[]).slice(0,3).map(e=>`<span class="bite" aria-hidden="true">${e}</span>`).join('');
   let memo='';
-  if(last){const keep={ans,own,seen};recall(last);
-    const all=lines().flatMap(l=>l.items), head=all.slice(0,4).join(', ')+(all.length>4?' и ещё '+(all.length-4):'');
-    ({ans,own,seen}=keep);
-    memo=`<button class="last" id="rep"><small>${esc(c.last||'В прошлый раз')}, ${esc(day(last.at))}</small><span>${esc(head)}</span><b>${esc(c.repeat||'Повторить')}</b>${ico.again}</button>`}
+  if(list.length) memo=`<div class="shelf"><p class="cap"><b class="hand">${esc(c.last||'В прошлый раз')}</b><span>${esc(c.open||'открой пакет, чтобы повторить')}</span></p><div class="bags" role="list">`+list.map((o,i)=>{
+    const pl=placeOf(o), d=day(o.at,true), r=FOOD?okRate(o.rate):null, rt=r?`еда ${r.food} · доставка ${r.service}`:'';
+    return `<div role="listitem"><button class="bag"${i?'':' id="rep"'} data-i="${i}" aria-label="Открыть пакет: ${esc(pl)}${d?', '+esc(day(o.at)):''}${rt?', '+rt:''}"><span class="pk">${bagSvg}<span class="nm">${esc(pl)}</span><span class="dt">${esc(d)}</span></span>${rt?`<span class="rt">${rt}</span>`:''}${r&&r.note?`<span class="nt">${esc(r.note)}</span>`:''}</button></div>`}).join('')+'</div></div>';
+  const tip=FOOD&&MENU?remind(MENU):'';
   await show(`<p class="hand who">${esc(c.who)}</p>
   <div class="dish" id="dish"><svg viewBox="0 0 260 212" role="img" aria-label="${esc(c.title)}">
     <defs><linearGradient id="cL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a470c"/><stop offset=".2" stop-color="#e89f33"/><stop offset=".34" stop-color="#ffe6ad"/><stop offset=".5" stop-color="#f4b04a"/><stop offset=".8" stop-color="#b06c14"/><stop offset="1" stop-color="#5c3508"/></linearGradient>
@@ -446,16 +585,23 @@ async function cover(){
       <rect x="30" y="175" width="200" height="9" rx="4.500" fill="url(#cL)"/><rect x="30" y="181" width="200" height="3" rx="1.500" fill="#4a2a05" opacity=".45"/>
       <rect x="126" y="70" width="8" height="18" fill="#b06c14"/><circle cx="130" cy="62" r="12" fill="url(#cK)"/></g>
   </svg>${bites}</div>
-  <div class="txt"><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p></div>
-  <div class="acts">${memo}<button class="btn" id="go">${esc(last?(c.fresh||c.button):c.button)}</button></div>`,'cover');
-  const open=async()=>{if(busy) return;busy=true;snd('lid');$('#dish').classList.add('open');await sleep(calm?300:1500);busy=false;ask()};
+  <div class="txt"><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p>${tip?`<p class="hand memo" id="memo">${esc(tip)}</p>`:''}</div>
+  <div class="acts">${memo}${draft?`<button class="btn" id="cont">${esc(c.cont||'Вернуться к начатому')}</button>`:''}<button class="btn${draft?' line':''}" id="go">${esc(last?(c.fresh||c.button):c.button)}</button></div>`,'cover'+(list.length?' has':''),dir);
+  const open=async()=>{if(busy) return;busy=true;
+    if(bag){bag=null;stash=null;ans={};own={};seen=new Set();fix=false;spot=null}   // правку прошлого заказа новый заказ не наследует
+    snd('lid');$('#dish').classList.add('open');await sleep(calm?300:1500);busy=false;ask()};
   $('#dish').onclick=open;$('#go').onclick=open;
   track();
-  if(last) $('#rep').onclick=async()=>{if(busy) return;snd('yes');recall(last);fix=true;bill()};
+  if(draft) $('#cont').onclick=()=>{if(busy) return;snd('page');spot.k==='bill'?bill():step()};
+  /* пакет только открывается: отправка — отдельной кнопкой внутри */
+  app.querySelectorAll('.bag').forEach(b=>b.onclick=async()=>{if(busy) return;busy=true;snd('lid');b.classList.add('opening');await sleep(calm?0:420);busy=false;
+    if(!bag&&draft&&!stash) stash={ans,own,seen,spot,fix,pos};
+    const o=list[+b.dataset.i];recall(o);bag={rec:o,snap:''};bag.snap=sig();fix=true;bill()});
 }
 
 async function ask(){
   const a=C.ask;if(!a) return start();
+  at='ask';leave=null;
   await show(`<div class="pet" id="pet">${PETS[a.pet]||hog}</div><h1>${esc(a.q)}</h1><p class="hand">${esc(a.hint||'')}</p>
   <div class="pair"><button class="btn" id="yes">${esc(a.yes)}</button><button class="btn line" id="no">${esc(a.no)}</button></div>`,'ask');
   let n=0, t=0;const no=$('#no'), pet=$('#pet');
@@ -490,16 +636,18 @@ function circle(btn,on,draw){
 async function step(dir){
   plan();if(pos>=path.length) return bill();
   if(pos<0) pos=0;
-  const id=path[pos], s=stepOf(id);seen.add(id);progress();
+  const id=path[pos], s=stepOf(id);seen.add(id);progress();at='step';spot={k:'step'};
   const sel=()=>ans[id]||[];
   let h=`<header class="q"><h2>${esc(s.q)}</h2>${s.hint?`<p class="hand">${esc(s.hint)}</p>`:''}</header>`;
   if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false"><span class="e" aria-hidden="true">${o.e}</span><span class="n"><span class="tx">${esc(o.t)}</span></span></button></li>`).join('')
     +(s.any?`<li style="animation-delay:${Math.min(s.options.length,10)*28+90}ms"><button class="it any" data-any="1" data-k="23" aria-pressed="false"><span class="e" aria-hidden="true">${ico.spark}</span><span class="n"><span class="tx">${esc(s.any)}</span></span></button></li>`:'')+'</ul>'}
   if(s.own) h+=`<label class="own">${esc(s.own)}<${s.long?'textarea rows="3"':'input enterkeyhint="done"'} id="own" maxlength="140" autocomplete="off" placeholder="${esc(s.ph||'')}">${s.long?'</textarea>':''}</label>`;
+  const tips=FOOD&&id==='place'&&!!s.own;                               // вписала место, которое уже оценивала, — напомнить оценку
+  if(tips) h+='<p class="hand memo" id="memo" role="status" aria-live="polite"></p>';
   const last=pos===path.length-1;
   h+=`<div class="foot">${pos||fix?`<button class="btn line rnd" id="back" aria-label="Назад">${ico.back}</button>`:''}<button class="btn" id="next">${esc(fix?(C.back_to_bill||'К заказу'):(s.next||(last?'К заказу':'Дальше')))}</button></div>`;
   await show(h,'page',dir);
-  const o=$('#own');if(o){o.value=own[id]||'';o.oninput=()=>snd('key')}
+  const o=$('#own');if(o){o.value=own[id]||'';const tip=()=>{if(tips) $('#memo').textContent=remind(o.value)};tip();o.oninput=()=>{snd('key');tip()}}
   const isOn=b=>b.dataset.any?sel()[0]===s.any&&sel().length===1:sel().includes(s.options[b.dataset.i].t);
   const paint=(b,draw)=>{const v=isOn(b);b.setAttribute('aria-pressed',v);circle(b,v,draw)};
   const its=[...app.querySelectorAll('.it')];
@@ -516,6 +664,7 @@ async function step(dir){
     snd(was?'drop':'pick',Math.max(0,v.length-1));
   });
   const keep=()=>{if(o) own[id]=o.value.trim()};
+  leave=keep;
   $('#next').onclick=()=>{if(busy) return;keep();snd('page');
     if(fix){plan();let i=path.indexOf(id)+1;while(i<path.length&&seen.has(path[i])) i++;
       if(i>=path.length) return bill();pos=i;return step()}
@@ -524,14 +673,15 @@ async function step(dir){
 }
 
 async function bill(dir){
-  plan();pos=path.length;seen=new Set(path);progress();night(false);
-  const L=lines(), now=new Date();
+  plan();pos=path.length;seen=new Set(path);progress();night(false);at='bill';spot={k:'bill'};leave=null;
+  if(bag) return bagBill(dir);
+  const L=lines(), now=new Date(), tip=FOOD?remind(MENU||own.place):'';
   const stamp=now.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   await show(`<h2>${esc(F.check)}</h2>
   <div class="bill" id="bill"><div class="billin"><p class="bh">${esc(C.title)}<span>${esc(stamp)}</span></p>
     <dl>${L.map(l=>`<button class="row" data-id="${esc(l.id)}" aria-label="Поправить: ${esc(l.label)}"><dt>${esc(l.label)}</dt><dd>${esc(l.items.join(', '))}</dd>${ico.edit}</button>`).join('')}</dl>
     <p class="hand sig">${esc(F.sign||'')}</p></div></div>
-  <p class="hand note">${esc(ENDPOINT?F.note:(navigator.share?F.note_share:F.note_hand))}</p><p class="state" id="state" role="status" aria-live="polite"></p>
+  ${tip?`<p class="hand memo" id="memo">${esc(tip)}</p>`:''}<p class="hand note">${esc(ENDPOINT?F.note:(navigator.share?F.note_share:F.note_hand))}</p><p class="state" id="state" role="status" aria-live="polite"></p>
   <div class="foot"><button class="btn line rnd" id="back" aria-label="Назад">${ico.back}</button><button class="btn" id="send">${esc(F.send)}</button></div>`,'check',dir);
   if(dir!=='back') snd('print',Math.min(L.length+1,9));
   app.querySelectorAll('.row').forEach(r=>r.onclick=()=>{if(busy) return;snd('pageb');fix=true;pos=path.indexOf(r.dataset.id);step('back')});
@@ -539,25 +689,68 @@ async function bill(dir){
   $('#send').onclick=send;
 }
 
+/* ---------- открытый пакет: состав прошлого заказа, правка, оценка. Отправляет только кнопка внизу. ---------- */
+async function bagBill(dir){
+  way.classList.remove('on');
+  const o=bag.rec, pl=placeOf(o), d=day(o.at), c=C.cover, B=C.bag||{}, r0=okRate(o.rate), tip=FOOD&&!r0?remind(pl):'';
+  const stars=(k,label)=>`<div class="rrow"><span>${esc(label)}</span><div class="stars" role="group" aria-label="${esc(label)}" data-k="${k}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-n="${n}" aria-pressed="false" aria-label="${esc(label)}: ${n} из 5">${ico.star}</button>`).join('')}</div></div>`;
+  await show(`<div class="bagtop"><span class="obag">${openBag}</span><div><h2>${esc(pl)}</h2><p class="hand">${esc(c.last||'В прошлый раз')}${d?', '+esc(d):''}</p></div></div>
+  <div class="bill" id="bill"><div class="billin"><p class="bh">${esc(C.title)}<span>${esc(d)}</span></p>
+    <dl id="rows"></dl>
+    <p class="hand sig">${esc(F.sign||'')}</p></div></div>
+  ${tip?`<p class="hand memo" id="memo">${esc(tip)}</p>`:''}
+  <p class="hand note">${esc(B.note||'Убери лишнее крестиком, добавь нужное. Отправит только кнопка внизу.')}</p><p class="state" id="state" role="status" aria-live="polite"></p>
+  ${FOOD?`<section class="rate" aria-label="Оценка этого заказа"><p class="hand">${esc(B.rate||'Как было в тот раз?')}</p>
+    ${stars('food',B.food||'Еда')}${stars('service',B.service||'Доставка')}
+    <label class="own">${esc(B.note_label||'Заметка')}<input id="rnote" enterkeyhint="done" maxlength="140" autocomplete="off" placeholder="${esc(B.note_ph||'например, привезли холодным')}"></label>
+    <button type="button" class="btn line" id="rsave">${esc(B.save||'Сохранить оценку')}</button><p class="state" id="rstate" role="status" aria-live="polite"></p></section>`:''}
+  <div class="foot"><button class="btn line rnd" id="back" aria-label="Назад к пакетам">${ico.back}</button><button class="btn" id="send">${esc(F.send)}</button></div>`,'check bagv',dir);
+  if(dir!=='back') snd('print',Math.min(path.length+1,9));
+  const rows=$('#rows');
+  const draw=()=>{plan();
+    rows.innerHTML=path.map(id=>{const s=stepOf(id), label=s.label||s.q, v=(ans[id]||[]).map(t=>[t,'a']);if(own[id]) v.push([own[id],'o']);
+      const w=!v.length||(s.options&&!s.one)?'Добавить':'Изменить';
+      return `<div class="sec"><dt>${esc(label)}</dt><dd>${v.length?'<ul>'+v.map(([t,k])=>`<li><span>${esc(t)}</span><button type="button" class="x" data-id="${esc(id)}" data-k="${k}" data-t="${esc(t)}" aria-label="Убрать: ${esc(t)}">${ico.x}</button></li>`).join('')+'</ul>':(s.skip?'':`<span class="none">${esc(s.empty||C.empty)}</span>`)}
+        <button type="button" class="add" data-id="${esc(id)}" aria-label="${w}: ${esc(label)}">${ico.plus}<span>${low(w)}</span></button></dd></div>`}).join('');
+    rows.querySelectorAll('.x').forEach(x=>x.onclick=()=>{if(busy) return;snd('drop');const id=x.dataset.id, t=x.dataset.t;
+      if(x.dataset.k==='o') delete own[id];else ans[id]=(ans[id]||[]).filter(v=>v!==t);
+      draw();$('#state').textContent='Убрано: '+t;
+      const f=[...rows.querySelectorAll('.add')].find(b=>b.dataset.id===id)||rows.querySelector('.add');if(f) f.focus({preventScroll:true})});
+    rows.querySelectorAll('.add').forEach(b=>b.onclick=()=>{if(busy) return;snd('pageb');fix=true;pos=path.indexOf(b.dataset.id);step('back')})};
+  draw();
+  $('#back').onclick=()=>{if(busy) return;snd('pageb');goHome()};
+  $('#send').onclick=send;
+  if(!FOOD) return;
+  const val={food:r0?r0.food:0,service:r0?r0.service:0};
+  const paint=()=>app.querySelectorAll('.stars').forEach(g=>g.querySelectorAll('.star').forEach(b=>{const n=+b.dataset.n, v=val[g.dataset.k];
+    b.classList.toggle('on',n<=v);b.setAttribute('aria-pressed',n===v)}));
+  app.querySelectorAll('.star').forEach(b=>b.onclick=()=>{val[b.parentNode.dataset.k]=+b.dataset.n;snd('pick',+b.dataset.n);paint();$('#rstate').textContent=''});
+  paint();$('#rnote').value=r0&&r0.note?String(r0.note).slice(0,140):'';
+  $('#rsave').onclick=()=>{const st=$('#rstate');
+    if(!val.food||!val.service){st.textContent=B.need||'Поставь обе оценки: еде и доставке.';return}
+    saveRate(o,{food:val.food,service:val.service,note:$('#rnote').value.trim().slice(0,140),at:new Date().toISOString()});
+    snd('yes');st.textContent=B.saved||'Оценка сохранена.'};
+}
+
 /* ---------- отправка ---------- */
 function order(){const o={};for(const l of lines()) o[l.label]=l.items;
-  const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));
-  const r={p:name,order:o,text:textOf(),id,at:new Date().toISOString()};if(K) r.k=K;
+  const r={p:name,order:o,text:textOf(),id:newId(),at:new Date().toISOString()};if(K) r.k=K;
   return r}
-async function post(body,onRetry){                                    // 8 секунд на попытку, один повтор; id тот же — приёмник не задвоит
+async function once(body){                                             // одна попытка, 8 секунд
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),SEND_TIMEOUT);
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:c.signal,cache:'no-store',credentials:'omit'});
+    const j=r.ok?await r.json():null;return !!(j&&j.ok===true)}
+  catch(e){return false}finally{clearTimeout(t)}}
+async function post(body,onRetry){                                    // один повтор; id тот же — приёмник не задвоит
   for(let k=0;k<2;k++){
-    const c=new AbortController(), t=setTimeout(()=>c.abort(),SEND_TIMEOUT);
-    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:c.signal,cache:'no-store',credentials:'omit'});
-      const j=r.ok?await r.json():null;clearTimeout(t);
-      if(j&&j.ok===true) return true}
-    catch(e){clearTimeout(t)}
+    if(await once(body)) return true;
     if(k===0){onRetry();await Promise.all([sleep(700),findEndpoint()])}   // адрес мог смениться: перед повтором читаем его заново
   }
   return false}
 async function send(){
   if(busy) return;
   const o=order(), btn=$('#send'), st=$('#state');
-  remember();
+  remember(o);
   if(!ENDPOINT){                                                       // приёмника нет: сразу её сообщением
     if(!navigator.share) return byHand(o,false);
     try{await navigator.share({text:o.text});snd('whoosh');return fly(o)}
@@ -571,16 +764,16 @@ async function send(){
 }
 async function fly(o){
   const b=$('#bill');if(b&&!calm){b.classList.add('gone');await sleep(380)}
-  night(true);way.classList.remove('on');
+  night(true);way.classList.remove('on');at='done';leave=null;spot=null;bag=null;stash=null;ans={};own={};seen=new Set();fix=false;
   await show(`<div class="pet">${PETS[F.pet]||monkey}</div><h1>${esc(F.title)}</h1><p class="t">${esc(F.text)}</p>
   <div class="road" aria-hidden="true"><b><i>${F.icon}</i></b></div>
   <div class="acts"><button class="btn" id="more">${esc(F.more)}</button><button class="btn line" id="again">${esc(F.again)}</button></div>`,'done');
   snd('sent');hearts();
   $('#again').onclick=()=>{snd('page');byHand(o,false)};
-  $('#more').onclick=()=>{snd('page');ans={};own={};seen=new Set();fix=false;cover()};
+  $('#more').onclick=()=>{snd('page');goHome()};
 }
 async function byHand(o,failed){                                       // запасной путь: её сообщением
-  night(false);way.classList.remove('on');
+  night(false);way.classList.remove('on');at='hand';leave=null;
   const sh=!!navigator.share;
   await show(`<h2>${esc(failed?F.fail_title:F.hand_title)}</h2><p class="t">${esc(failed?F.fail_text:F.hand_text)}</p>
   <div class="copy" id="txt">${esc(o.text)}</div>
@@ -601,7 +794,7 @@ function hearts(){
     const s=14+Math.random()*20;e.style.cssText=`left:${Math.random()*92}vw;width:${s}px;height:${s}px;animation-duration:${3.2+Math.random()*3}s;animation-delay:${Math.random()*1.8}s`;
     document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}
 }
-cover();
+cover();flush();
 })();
 </script>
 </body>
