@@ -369,7 +369,7 @@ function byOpts(s){                                                     // ва�
 const stepOf=id=>{const s=baseStep(id);return s&&s.by?Object.assign({},s,{options:byOpts(s)}):s};
 function plan(){path=[];
   for(const s of C.steps){path.push(s.id);
-    if(s.by&&ans[s.id]){const ok=new Set(byOpts(s).map(o=>o.t).concat(s.any||[]));ans[s.id]=ans[s.id].filter(x=>ok.has(x))}   // сменила место — чужое из выбора уходит
+    if(s.by&&ans[s.id]){const ok=new Set((byOpts(s)||[]).map(o=>o.t).concat(s.any||[]));ans[s.id]=ans[s.id].filter(x=>ok.has(x))}   // сменила место — чужое из выбора уходит
     for(const o of s.options||[]) if(o.sub&&(ans[s.id]||[]).includes(o.t))
       for(const b of [].concat(o.sub)) if(!path.includes('b:'+b)) path.push('b:'+b)}}   // уточнений у варианта может быть несколько, по порядку
 function lines(){plan();
