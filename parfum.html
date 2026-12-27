@@ -46,6 +46,12 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 #shade{position:absolute;inset:0;background:linear-gradient(#0e030466,#0e030400 16%,#0e030400 50%,#0e0304a6 72%,#0e0304e0);transition:background-color .7s}
 #set.deep #shade{background-color:#0e03048f}
 
+#dark{position:absolute;inset:0;opacity:0;transition:opacity .9s;background:radial-gradient(circle var(--lr,130px) at var(--lx,50%) var(--ly,40%),#0a020300 0,#0a02032e 45%,#0a0203c7 78%,#0a0203f7 100%)}
+#set.night #dark{opacity:1}body.still{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo.one{grid-template-columns:1fr}.duo>*{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:min(17px,4.6vw)}
+.gone{animation:gone .5s ease-out forwards}@keyframes gone{to{opacity:0;filter:blur(12px);transform:translateY(-22px) scale(1.18);letter-spacing:.22em}}
+.dew{animation:dew .55s var(--ease)}@keyframes dew{from{opacity:0;filter:blur(10px);transform:scale(.94)}}
+.six{display:flex;justify-content:space-between;margin:20px 0 0;padding:0 4px}.six img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.2;transition:opacity .5s,filter .5s}.six .on{filter:none;opacity:1}
 main{position:relative;z-index:2;max-width:460px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 10px;flex:none}
 header button{width:46px;height:46px;display:grid;place-items:center}
@@ -54,7 +60,7 @@ header svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4
 #app{flex:1;display:flex;flex-direction:column;min-height:0;transition:opacity .35s}#app.out{opacity:0}
 .in{padding:0 24px}.low{margin-top:auto}.col{flex:1;display:flex;flex-direction:column}
 h1,h2{font-weight:400;margin:0;letter-spacing:-.012em}
-h1{font-size:min(9vw,40px);line-height:1.14}h2{font-size:min(8.6vw,38px);line-height:1.15;text-wrap:balance}
+h1{font-size:min(9vw,40px);line-height:1.14;text-wrap:balance}h2{font-size:min(8.6vw,38px);line-height:1.15;text-wrap:balance}
 p{margin:12px 0 0}.dim{color:var(--dim)}
 .go,.alt{display:block;width:100%;min-height:54px;padding:13px 16px;border-radius:2px;font-size:17px;transition:transform .15s,opacity .2s,background .35s,color .35s}
 .go{background:var(--cream);color:var(--ink)}.alt{box-shadow:inset 0 0 0 1px var(--hair);background:#1c0d1038;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -108,7 +114,7 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:8px 0;border:0;bo
 </style>
 </head>
 <body>
-<div id="set" aria-hidden="true"><div id="frame"><div id="zoom"></div></div><div id="shade"></div></div>
+<div id="set" aria-hidden="true"><div id="frame"><div id="zoom"></div></div><div id="shade"></div><div id="dark"></div></div>
 <main>
 <header><button id="back" type="button" hidden aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mute" type="button" aria-label="Выключить звук"></button></header>
 <div id="app"></div>
@@ -135,6 +141,13 @@ const N=[
  [['бергамот, красные ягоды, петитгрейн','Лёгкий вход: цитрус, ягоды и зелень апельсинового листа.'],['флёрдоранж, роза, кора корицы','Раскрывается цветок апельсина, корица его согревает.'],['ваниль, карамель, мускус маршмеллоу','Остаётся сладкое облако: зефир, карамель и ваниль.']],
  [['чёрный перец, листья ревеня, кориандр','Начинается остро и свежо: перец и кисловатый ревень.'],['жасмин, тубероза, гардения, ландыш, гвоздика','Распускается целый букет белых цветов.'],['ладан, амбра, ветивер, опопонакс, кожа','Цветы оседают на тёплый ладан и амбру.']]];
 const WHEN=['Сразу: верхние ноты','Примерно через полчаса: сердце','Через несколько часов: база'];
+/* День, в который она открыла ссылку, и есть день встречи: дата берётся с её телефона, ничего править не нужно. С воскресенья. */
+const DAY=[['Воскресенье','Воскресенье просится на кожу'],['Понедельник','Понедельник пахнет не буднями'],['Вторник','Вторник надел лучший аромат'],['Среда','Среда устала быть просто серединой'],['Четверг','Четверг оказался праздником'],['Пятница','Пятница начнётся с пшика'],['Суббота','Суббота пахнет приключением']];
+const today=()=>{const d=new Date();return {name:DAY[d.getDay()][0],line:DAY[d.getDay()][1],date:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}};
+/* «Не идём»: уговаривают сами флаконы, по одному; слова взяты с их этикеток и нот */
+const BEG=[['Гибискус уже заварил тебе чай','Точно нет'],['Мишки надели юбки. Зря, что ли?','Всё равно нет'],['Devil\'s Intrigue что-то скрывает','Ну не знаю'],['Sherwood уже выпустил стрелу','Уже почти'],['Sintra припрятала для тебя зефир','Ещё уговаривай'],['Honour в короне ждёт королеву','']];
+/* где флаконы стоят на общем снимке (доли кадра) и что шепчут, когда их находит свет */
+const SPOT=[[.455,.42,'чай из гибискуса'],[.214,.47,'помело и чудо'],[.67,.50,'рисовое молоко'],[.71,.25,'сандал и лес'],[.30,.25,'зефир'],[.83,.46,'белые цветы']];
 const EAT=['Покушаю сразу после трени','Покушаю по дороге в магазин','Уже покушала'], ANY='Перенюхаю всё и выберу на месте', COVER=6;
 const full=s=>`${s.h} «${s.n}»`, src=i=>'i/parfum/'+(i===COVER?'cover':S[i].f)+'-set.webp';
 /* черновик живёт в телефоне: закрыла и вернулась — выбор на месте */
@@ -211,9 +224,31 @@ const back=fn=>{const b=$('#back');b.hidden=!fn;b.onclick=fn||null};
 const mood=(i,deep,z)=>{scene(i);dimT=deep?1:0;set.classList.toggle('deep',!!deep);zoom.style.transform=`scale(${z||1})`};
 const near=()=>st.got.length?Math.min(...st.got):0;
 
-function cover(){back(null);place(null);strips(-1);mood(COVER,false,1);requestAnimationFrame(()=>setTimeout(()=>{if($('#go')) zoom.style.transform='scale(1.045)'},60));
-  app.innerHTML=`<div class="in low rise"><h1>В понедельник<br>идём за парфюмом</h1><p class="dim">После трени. Какой, выбираешь ты.</p><p>Условие одно: сначала ты обязательно покушаешь.</p><div class="acts"><button class="go" id="go">Посмотреть ароматы</button></div></div>`;
-  $('#go').onclick=()=>{snd('spray');puffX=.62;puffAt=now();go(eat)}}
+const night=on=>{set.classList.toggle('night',on);document.body.classList.toggle('still',on)};
+function cover(){back(null);night(false);place(null);strips(-1);mood(COVER,false,1);requestAnimationFrame(()=>setTimeout(()=>{if($('#go')&&!no) zoom.style.transform='scale(1.045)'},60));
+  const d=today();let no=0,wait=false;
+  app.innerHTML=`<div class="in low"><div id="call" class="rise"><h1>${d.line}</h1><p>Сегодня идём за парфюмом.</p><p class="dim">${d.date}, единственный экземпляр. Выдыхается в полночь.</p></div><div class="acts duo" id="duo"><button class="go" id="go">Идём</button><button class="alt" id="no">Не идём</button></div></div>`;
+  const yes=()=>{if(wait) return;snd('spray');go(dark)};$('#go').onclick=yes;
+  $('#no').onclick=async()=>{if(wait||busy) return;wait=true;const b=$('#no'),i=no++,[line,word]=BEG[i];snd('spray');b.classList.add('gone');puffX=.72;puffAt=now();
+    const c=$('#call');c.style.transition='opacity .3s';c.style.opacity=0;await sleep(calm?0:430);if(!$('#no')) return;
+    zoom.style.transform='scale(1)';mood(i,false,1);place(i);S[i].el.classList.remove('lit');void S[i].el.offsetWidth;S[i].el.classList.add('lit');
+    c.className='';c.innerHTML=`<p class="house">${S[i].h}</p><h1>${esc(line)}</h1>`;c.style.opacity=1;b.classList.remove('gone');
+    if(word){b.textContent=word;b.classList.add('dew');setTimeout(()=>b.classList.remove('dew'),560)}else{b.remove();$('#duo').classList.add('one');$('#go').textContent='Ладно, идём';$('#go').classList.add('dew')}
+    await sleep(calm?0:350);wait=false}}
+
+/* «Идём»: свет гаснет, флаконы надо найти лучом под пальцем */
+function dark(){back(()=>{night(false);go(cover)});place(null);strips(-1);mood(COVER,false,1);night(true);
+  app.innerHTML=`<div class="in low" id="hunt"><div id="call" class="rise"><h2>Свет погас</h2><p>Где-то здесь шесть ароматов. Один сегодня поедет домой с тобой.</p></div><p class="dim" id="say" role="status">Веди пальцем и найди всех.</p><div class="six" aria-hidden="true">${S.map(s=>`<img src="i/parfum/${s.f}.webp" alt="">`).join('')}</div><div class="acts"><button class="alt" id="lamp">Включить свет</button></div></div>`;
+  const hunt=$('#hunt'), D=$('#dark'), im=[...hunt.querySelectorAll('.six img')], got=new Set(), t0=now();let x=.5,y=.3,tx=x,ty=y,mine=false,over=false;
+  const aim=e=>{if(e.target.closest&&e.target.closest('button')) return;const r=frame.getBoundingClientRect();mine=true;tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height};
+  addEventListener('pointerdown',aim);addEventListener('pointermove',aim);
+  const end=all=>{if(over) return;over=true;removeEventListener('pointerdown',aim);removeEventListener('pointermove',aim);night(false);snd('spray');puffX=.6;puffAt=now();im.forEach(m=>m.classList.add('on'));zoom.style.transform='scale(1.045)';
+    $('#call').innerHTML=`<h2>${all?'Нашла всех':'Вот они где'}</h2><p>Который твой, решаешь ты. Но сначала одно условие.</p>`;$('#say').remove();const b=$('#lamp');b.className='go dew';b.id='next';b.textContent='Какое?';b.onclick=()=>{snd('ting');go(eat)}};
+  $('#lamp').onclick=()=>end(false);
+  (function beam(){if($('#hunt')!==hunt||over){removeEventListener('pointerdown',aim);removeEventListener('pointermove',aim);return}requestAnimationFrame(beam);const t=now()-t0,r=frame.getBoundingClientRect();
+    if(!mine){tx=.5+(calm?0:Math.sin(t*.9)*.2);ty=.33+(calm?0:Math.sin(t*1.3)*.09)}
+    x+=(tx-x)*.2;y+=(ty-y)*.2;const q=set.getBoundingClientRect();D.style.setProperty('--lx',(r.left-q.left+x*r.width)+'px');D.style.setProperty('--ly',(r.top-q.top+y*r.height)+'px');D.style.setProperty('--lr',r.width*.33+'px');
+    if(mine) SPOT.forEach((p,i)=>{if(got.has(i)||Math.hypot((p[0]-x)*9/16,p[1]-y)>.075) return;got.add(i);im[i].classList.add('on');snd('ting');$('#say').textContent=`${S[i].n}: ${p[2]}`;if(got.size===6) setTimeout(()=>{if($('#hunt')===hunt) end(true)},1100)})})()}
 
 function eat(){back(()=>go(cover));place(null);strips(-1);mood(COVER,true,1.12);
   app.innerHTML=`<div class="in col rise"><h2>Сначала обязательно покушать</h2><p class="dim">Без этого парфюмерия закрыта.</p>
@@ -273,8 +308,8 @@ function total(){back(()=>go(()=>shelf(curr)));place(null);strips(-1);mood(st.go
 let EP='', HEAD='Выбор: за парфюмом';
 const find=async()=>{try{const r=await fetch('endpoint.json?t='+Date.now(),{cache:'no-store'}), d=await r.json();if(/^https:\/\/[a-z0-9.-]+$/.test(d.url)) EP=d.url+'/order'}catch(e){}};
 const ready=Promise.all([find(),fetch('p/'+P+'.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{HEAD=d.final.head||HEAD}).catch(()=>{})]);
-const bodyText=()=>{const w=st.wish.trim();return `Условие: ${vow().join(', ')}; хочу послушать: ${picks().join(', ')}${w?'; ещё: '+w:''}.`};
-const order=()=>{const o={'Условие':vow(),'Хочу послушать':picks()};if(st.wish.trim()) o['Пожелание']=[st.wish.trim()];
+const bodyText=()=>{const w=st.wish.trim();const d=today();return `${d.name}, ${d.date}. Условие: ${vow().join(', ')}; хочу послушать: ${picks().join(', ')}${w?'; ещё: '+w:''}.`};
+const order=()=>{const d=today(), o={'Когда':[d.name+', '+d.date],'Условие':vow(),'Хочу послушать':picks()};if(st.wish.trim()) o['Пожелание']=[st.wish.trim()];
   const r={p:P,order:o,text:HEAD+'\n'+bodyText(),id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),at:new Date().toISOString()};if(K) r.k=K;return r};
 async function once(b){const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
   try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,signal:c.signal,cache:'no-store',credentials:'omit'}), j=r.ok?await r.json():null;return !!(j&&j.ok===true)}catch(e){return false}finally{clearTimeout(t)}}
@@ -283,7 +318,7 @@ async function send(){if(busy) return;const b=$('#send'), o=order();busy=true;b.
   if(ok) go(()=>done(o));else go(()=>hand(o,true))}
 function done(o){back(null);const g=[...st.got].sort((a,b)=>a-b), i=g.length?g[0]:0;mood(i,false,1);place(i);strips(-1);
   setTimeout(()=>{if(!$('#more')) return;zoom.style.transform='scale(1.05)';snd('spray');spray(i);strips(-1,g)},700);
-  app.innerHTML=`<div class="in low rise"><h1>Договорились</h1><p>Сначала покушать, потом за парфюмом. До понедельника.</p>
+  app.innerHTML=`<div class="in low rise"><h1>Договорились</h1><p>Сначала покушать, потом за парфюмом. До встречи сегодня.</p>
   <div class="acts"><button class="go" id="more">Посмотреть ещё раз</button><button class="alt" id="again">Не дошло? Отправить самой</button></div></div>`;
   $('#more').onclick=()=>go(()=>shelf(0));$('#again').onclick=()=>go(()=>hand(o))}
 function hand(o,failed){back(()=>go(total));place(null);strips(-1);mood(near(),true,1.12);const t='За парфюмом:\n'+bodyText();
