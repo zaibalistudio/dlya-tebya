@@ -200,6 +200,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .menu li:last-child .it{border-bottom:0}
 .it .e{flex:0 0 32px;font-size:25px;line-height:1;text-align:center;transition:transform .35s var(--spring)}
 .it .n{flex:1;font-weight:500;line-height:1.2}
+.it .sub2{display:block;margin-top:5px;font-weight:400;font-size:15px;line-height:1.3;opacity:.78}
 .it .tx{position:relative;display:inline-block;padding:2px 0}
 .it[aria-pressed=true] .e{transform:scale(1.22) rotate(-8deg)}
 .it[aria-pressed=true] .e.k{transform:scale(1.1) rotate(-5deg)}
@@ -692,12 +693,13 @@ async function step(dir){
   const id=path[pos], s=stepOf(id);seen.add(id);progress();at='step';spot={k:'step'};
   const sel=()=>ans[id]||[];
   let h=`<header class="q"><h2>${esc(s.q)}</h2>${s.hint?`<p class="hand">${esc(s.hint)}</p>`:''}</header>`;
-  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:`<span class="e" aria-hidden="true">${o.e||ico.spark}</span>`}<span class="n"><span class="tx">${esc(o.t)}</span></span></button></li>`).join('')
+  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:`<span class="e" aria-hidden="true">${o.e||ico.spark}</span>`}<span class="n"><span class="tx">${esc(o.t)}</span>${o.d?`<small class="sub2">${esc(o.d)}</small>`:''}</span></button></li>`).join('')
     +(s.any?`<li style="animation-delay:${Math.min(s.options.length,10)*28+90}ms"><button class="it any" data-any="1" data-k="23" aria-pressed="false"><span class="e" aria-hidden="true">${ico.spark}</span><span class="n"><span class="tx">${esc(s.any)}</span></span></button></li>`:'')+'</ul>'}
   if(s.own) h+=`<label class="own">${esc(s.own)}<${s.long?'textarea rows="3"':'input enterkeyhint="done"'} id="own" maxlength="140" autocomplete="off" placeholder="${esc(s.ph||'')}">${s.long?'</textarea>':''}</label>`;
   const tips=FOOD&&id==='place'&&!!s.own;                               // вписала место, которое уже оценивала, — напомнить оценку
   if(tips) h+='<p class="hand memo" id="memo" role="status" aria-live="polite"></p>';
   if(!s.options) h+=artOf(id);
+  if(s.must) h+='<p class="hand memo" id="must" role="alert"></p>';     // обязательный шаг: без ответа дальше не пускает
   const last=pos===path.length-1;
   h+=`<div class="foot">${pos||fix?`<button class="btn line rnd" id="back" aria-label="Назад">${ico.back}</button>`:''}<button class="btn" id="next">${esc(fix?(C.back_to_bill||'К заказу'):(s.next||(last?'К заказу':'Дальше')))}</button></div>`;
   await show(h,'page',dir);
@@ -712,14 +714,16 @@ async function step(dir){
     if(b.dataset.any) v=v[0]===s.any&&v.length===1?[]:[s.any];
     else{const t=s.options[b.dataset.i].t;v=v.filter(x=>x!==s.any);
       v=s.one?(v.includes(t)?[]:[t]):(v.includes(t)?v.filter(x=>x!==t):v.concat(t))}
-    ans[id]=v;
+    ans[id]=v;if(s.must) $('#must').textContent='';
     const was=b.getAttribute('aria-pressed')==='true';
     its.forEach(x=>paint(x,x===b));
     if(was) snd('drop');else snd('note',noteOf(id,b.dataset.any?s.any:s.options[b.dataset.i].t));
   });
   const keep=()=>{if(o) own[id]=o.value.trim()};
   leave=keep;
-  $('#next').onclick=()=>{if(busy) return;keep();snd('page');
+  $('#next').onclick=()=>{if(busy) return;keep();
+    if(s.must&&!sel().length&&!own[id]){snd('boing',2);$('#must').textContent=s.must;$('#must').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return}
+    snd('page');
     if(fix){plan();let i=path.indexOf(id)+1;while(i<path.length&&seen.has(path[i])) i++;
       if(i>=path.length) return bill();pos=i;return step()}
     pos++;step()};
