@@ -216,6 +216,13 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .it[aria-pressed=true] .e.k{transform:scale(1.1) rotate(-5deg)}
 .it[aria-pressed=true] .n{color:#fff8ea}
 .it:active .n{opacity:.6}
+.it .e.ph{flex-basis:72px}.it .e.ph img{display:block;width:72px;height:88px;border-radius:9px;object-fit:cover;transition:box-shadow .2s}
+.it:has(.ph){gap:16px;padding-top:10px;padding-bottom:10px}
+.it[aria-pressed=true] .e.ph{transform:none}.it[aria-pressed=true] .e.ph img{box-shadow:0 0 0 2.5px var(--flame)}
+.menu:has(.ph) .any .e{flex-basis:72px}
+.flow #home,.flow #mute{position:absolute}
+.flow .foot{position:static;background:none;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.flow .way:not([hidden]){margin-bottom:20px}
 .it.any .n{font:700 25px/1.05 Caveat,cursive;color:var(--flame)}
 .it.any .e{font-size:0}
 .it.any .e svg{width:22px;height:22px}
@@ -494,6 +501,7 @@ const plain=t=>{const I={'готовится':'готовлюсь','выбира
   return t.charAt(0).toUpperCase()+t.slice(1)};
 for(const part of ['cover','ask','final']) for(const k in C[part]||{}) if(k!=='head'&&typeof C[part][k]==='string') C[part][k]=plain(C[part][k]);
 document.title=C.title||'Для тебя';
+document.body.classList.toggle('flow',!C.menu);   // без меню ресторана кнопки едут вместе со страницей и текст не перекрывают
 const F=C.final;
 
 /* ---------- состояние ---------- */
@@ -722,7 +730,7 @@ async function step(dir){
   const id=path[pos], s=stepOf(id);seen.add(id);progress();at='step';spot={k:'step'};
   const sel=()=>ans[id]||[];
   let h=`<header class="q"><h2>${esc(s.q)}</h2>${s.hint?`<p class="hand">${esc(s.hint)}</p>`:''}</header>`;
-  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:`<span class="e" aria-hidden="true">${o.e||ico.spark}</span>`}<span class="n"><span class="tx">${esc(o.t)}</span>${o.d?`<small class="sub2">${esc(o.d)}</small>`:''}</span></button></li>`).join('')
+  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${/^i\/[\w\/-]+\.jpg$/.test(o.img||'')?`<span class="e ph" aria-hidden="true"><img src="${o.img}" width="72" height="88" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:`<span class="e" aria-hidden="true">${o.e||ico.spark}</span>`}<span class="n"><span class="tx">${esc(o.t)}</span>${o.d?`<small class="sub2">${esc(o.d)}</small>`:''}</span></button></li>`).join('')
     +(s.any?`<li style="animation-delay:${Math.min(s.options.length,10)*28+90}ms"><button class="it any" data-any="1" data-k="23" aria-pressed="false"><span class="e" aria-hidden="true">${ico.spark}</span><span class="n"><span class="tx">${esc(s.any)}</span></span></button></li>`:'')+'</ul>'}
   if(s.own) h+=`<label class="own">${esc(s.own)}<${s.long?'textarea rows="3"':'input enterkeyhint="done"'} id="own" maxlength="140" autocomplete="off" placeholder="${esc(s.ph||'')}">${s.long?'</textarea>':''}</label>`;
   const tips=FOOD&&id==='place'&&!!s.own;                               // вписала место, которое уже оценивала, — напомнить оценку
