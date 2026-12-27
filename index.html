@@ -103,6 +103,16 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .peek{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(34px) scale(.5);opacity:0;transition:transform .65s .2s var(--spring),opacity .2s .2s}
 .bite{position:absolute;font-size:38px;line-height:1;opacity:0;transform:scale(.2);transition:transform .55s var(--spring),opacity .25s}
 .bite:nth-of-type(1){left:0;top:40%;transition-delay:.42s}.bite:nth-of-type(2){right:-2%;top:20%;transition-delay:.52s}.bite:nth-of-type(3){left:14%;top:-4%;transition-delay:.62s}
+.cap{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s var(--spring),opacity .3s .35s}
+.open .cap{transform:translate(62px,-34px) rotate(48deg);opacity:0}
+.mist circle{transform-box:fill-box;transform-origin:100% 70%;transform:scale(.05);opacity:0}
+.open .mist circle{animation:mist 1.25s .42s ease-out both}.open .mist circle:nth-child(2){animation-delay:.5s}.open .mist circle:nth-child(3){animation-delay:.58s}.open .mist circle:nth-child(4){animation-delay:.54s}
+@keyframes mist{0%{transform:scale(.05);opacity:0}30%{opacity:1}100%{transform:scale(1.25);opacity:.25}}
+.glint path{transform-box:fill-box;transform-origin:center;animation:glint 3.4s ease-in-out infinite}.glint path:nth-child(2){animation-delay:-1.2s}.glint path:nth-child(3){animation-delay:-2.3s}
+@keyframes glint{0%,100%{transform:scale(.25);opacity:.15}50%{transform:none;opacity:.95}}
+.juice{animation:juice 5s ease-in-out infinite alternate}
+@keyframes juice{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+.flac .bite:nth-of-type(1){left:2%;top:26%}.flac .bite:nth-of-type(2){right:auto;left:-6%;top:-2%}.flac .bite:nth-of-type(3){left:26%;top:-12%}
 .open .lid{transform:translate(54px,-58px) rotate(38deg);opacity:0}
 .open .steam{opacity:0;transition:opacity .2s}
 .open .peek{transform:none;opacity:1}
@@ -340,6 +350,7 @@ const snd=(()=>{
     drop:()=>{hiss(0,.05,1400,2,.08,800);tone(440,0,.14,.07,'sine',330)},
     page:()=>{hiss(0,.025,2400,3,.16);tone(180,0,.05,.09,'triangle',110)},                   // щелчок на переходе
     lid:()=>[2,4,6].forEach((n,i)=>box(SCALE[n],.06+i*.1,.13)),
+    spray:()=>{hiss(0,.03,2600,3,.2);tone(760,.01,.12,.06,'sine',1250);hiss(.42,.34,5200,.7,.3,7600);box(SCALE[5],.62,.1);box(SCALE[7]||SCALE[4],.76,.08)},   // щелчок колпачка и пшик
     boing:n=>{const f=250+n*45;tone(f,0,.3,.13,'sine',f*1.9)},
     yes:()=>{box(SCALE[1],0,.15);box(SCALE[4],.1,.15)},
     print:()=>{for(let i=0;i<7;i++){hiss(i*.238,.13,3400,.8,.1,1900);for(let j=0;j<3;j++) hiss(i*.238+j*.04,.016,1500+j*300,5,.2)}},   // семь рывков, как у чека
@@ -607,6 +618,23 @@ async function track(){
     a.textContent=C.track.button||'Где мой ужин';acts.prepend(a)}
   catch(e){}}
 
+/* обложка про духи: флакон вместо блюда; колпачок взлетает, распылитель пшикает, из облачка вылетают цветы */
+const flacon=c=>`<svg viewBox="0 0 260 212" role="img" aria-label="Флакон духов">
+    <defs><linearGradient id="fG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".12" stop-color="#fff" stop-opacity=".12"/><stop offset=".85" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="fJ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset=".5" stop-color="#e2473f"/><stop offset="1" stop-color="#8f1c2c"/></linearGradient>
+    <linearGradient id="fC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a470c"/><stop offset=".22" stop-color="#e89f33"/><stop offset=".38" stop-color="#ffe6ad"/><stop offset=".58" stop-color="#f4b04a"/><stop offset="1" stop-color="#8a520f"/></linearGradient>
+    <radialGradient id="fM"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9b0" stop-opacity="0"/></radialGradient>
+    <clipPath id="fB"><rect x="76" y="86" width="108" height="114" rx="13"/></clipPath></defs>
+    <ellipse cx="130" cy="204" rx="78" ry="7" fill="#e2473f" opacity=".28"/>
+    <g class="mist"><circle cx="104" cy="50" r="17" fill="url(#fM)"/><circle cx="76" cy="38" r="27" fill="url(#fM)"/><circle cx="42" cy="24" r="36" fill="url(#fM)"/><circle cx="60" cy="58" r="22" fill="url(#fM)"/></g>
+    <rect x="112" y="72" width="36" height="11" rx="3" fill="url(#fC)"/><rect x="118" y="44" width="24" height="29" rx="5" fill="url(#fC)"/><circle cx="121" cy="54" r="2.600" fill="#3a1d05"/>
+    <rect x="72" y="82" width="116" height="122" rx="17" fill="#2a1512" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+    <g clip-path="url(#fB)"><rect x="76" y="86" width="108" height="114" fill="#3b1a17"/><path class="juice" d="M56 104q19-7 37 0t37 0 37 0 37 0V204H56z" fill="url(#fJ)"/><ellipse cx="102" cy="190" rx="40" ry="16" fill="#ffb27d" opacity=".35"/></g>
+    <rect x="72" y="82" width="116" height="122" rx="17" fill="url(#fG)"/><path d="M83 98v84" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M178 104v40" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".4"/>
+    <rect x="96" y="124" width="68" height="50" rx="3" fill="#f7efe2"/><rect x="99.500" y="127.500" width="61" height="43" rx="1.500" fill="none" stroke="#c08a3a" stroke-width=".9"/>
+    <text x="130" y="147" text-anchor="middle" font-family="Cormorant,'Cormorant Garamond',Georgia,serif" font-size="17" font-weight="600" fill="#3a1d14">Parfum</text><text x="130" y="163" text-anchor="middle" font-family="Caveat,cursive" font-size="14" fill="#b5452f">${esc(c.tag||'для тебя')}</text>
+    <g class="cap"><rect x="107" y="14" width="46" height="60" rx="7" fill="url(#fC)"/><rect x="107" y="64" width="46" height="4" fill="#4a2a05" opacity=".35"/><path d="M117 22v36" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
+    <g class="glint" fill="#ffe6ad"><path d="M202 74l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M54 128l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M206 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>`;
 async function cover(dir){
   night(false);way.classList.remove('on');at='cover';leave=null;
   const c=C.cover, list=past().filter(o=>o&&typeof o==='object'&&o.ans&&typeof o.ans==='object'&&!Array.isArray(o.ans)).slice(0,5), last=list[0];
@@ -617,8 +645,7 @@ async function cover(dir){
     const pl=placeOf(o), d=day(o.at,true), r=FOOD?okRate(o.rate):null, rt=r?`еда ${r.food} · доставка ${r.service}`:'';
     return `<div role="listitem"><button class="bag"${i?'':' id="rep"'} data-i="${i}" aria-label="Открыть пакет: ${esc(pl)}${d?', '+esc(day(o.at)):''}${rt?', '+rt:''}"><span class="pk">${bagSvg}<span class="nm">${esc(pl)}</span><span class="dt">${esc(d)}</span></span>${rt?`<span class="rt">${rt}</span>`:''}${r&&r.note?`<span class="nt">${esc(r.note)}</span>`:''}</button></div>`}).join('')+'</div></div>';
   const tip=FOOD&&MENU?remind(MENU):'';
-  await show(`<p class="hand who">${esc(c.who)}</p>
-  <div class="dish" id="dish"><svg viewBox="0 0 260 212" role="img" aria-label="${esc(c.title)}">
+  const art=C.art==='perfume'?flacon(c):`<svg viewBox="0 0 260 212" role="img" aria-label="${esc(c.title)}">
     <defs><linearGradient id="cL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a470c"/><stop offset=".2" stop-color="#e89f33"/><stop offset=".34" stop-color="#ffe6ad"/><stop offset=".5" stop-color="#f4b04a"/><stop offset=".8" stop-color="#b06c14"/><stop offset="1" stop-color="#5c3508"/></linearGradient>
     <linearGradient id="cP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#cbbda6"/></linearGradient>
     <radialGradient id="cK" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0c8"/><stop offset=".5" stop-color="#f4b04a"/><stop offset="1" stop-color="#8a520f"/></radialGradient></defs>
@@ -630,12 +657,14 @@ async function cover(dir){
       <path d="M66 152a68 68 0 0140-52" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M196 166a70 70 0 00-10-34" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".45"/>
       <rect x="30" y="175" width="200" height="9" rx="4.500" fill="url(#cL)"/><rect x="30" y="181" width="200" height="3" rx="1.500" fill="#4a2a05" opacity=".45"/>
       <rect x="126" y="70" width="8" height="18" fill="#b06c14"/><circle cx="130" cy="62" r="12" fill="url(#cK)"/></g>
-  </svg>${bites}</div>
+  </svg>`;
+  await show(`<p class="hand who">${esc(c.who)}</p>
+  <div class="dish${C.art==='perfume'?' flac':''}" id="dish">${art}${bites}</div>
   <div class="txt"><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p>${tip?`<p class="hand memo" id="memo">${esc(tip)}</p>`:''}</div>
   <div class="acts">${memo}${draft?`<button class="btn" id="cont">${esc(c.cont||'Вернуться к начатому')}</button>`:''}<button class="btn${draft?' line':''}" id="go">${esc(last?(c.fresh||c.button):c.button)}</button></div>`,'cover'+(list.length?' has':''),dir);
   const open=async()=>{if(busy) return;busy=true;
     if(bag){bag=null;stash=null;ans={};own={};seen=new Set();fix=false;spot=null}   // правку прошлого заказа новый заказ не наследует
-    snd('lid');$('#dish').classList.add('open');await sleep(calm?300:1500);busy=false;ask()};
+    snd(C.art==='perfume'?'spray':'lid');$('#dish').classList.add('open');await sleep(calm?300:1500);busy=false;ask()};
   $('#dish').onclick=open;$('#go').onclick=open;
   track();
   if(draft) $('#cont').onclick=()=>{if(busy) return;snd('page');spot.k==='bill'?bill():step()};
