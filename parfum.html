@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<script>
+/* Браузер телефона 10 минут держит страницу в памяти: если на сайте уже новее, берём новую. Только пока она ничего не нажала. */
+(()=>{let used=false;addEventListener('pointerdown',()=>{used=true},{once:true,capture:true});
+const fresh=async()=>{try{const u=location.pathname+location.search,r=await fetch(u,{method:'HEAD',cache:'no-store'}),n=Date.parse(r.headers.get('last-modified')),m=Date.parse(document.lastModified);
+if(!r.ok||!n||!m||n-m<2000||used||sessionStorage.getItem('fresh')===String(n)) return;sessionStorage.setItem('fresh',String(n));await fetch(u,{cache:'reload'});if(!used) location.reload()}catch(e){}};
+fresh();addEventListener('pageshow',e=>{if(e.persisted){used=false;fresh()}})})();
+</script>
 <meta name="theme-color" content="#f0bdb3">
 <title>За парфюмом</title>
 <link rel="icon" href="data:,">
