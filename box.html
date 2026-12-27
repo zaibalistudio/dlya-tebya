@@ -236,12 +236,12 @@ const GEO={text1:292,key:[583,825],slit:[20,670,680,290],text2:186,drawer:[52,62
 /* Адрес приёмника заказов. Пустая строка — приёмника нет, заказ уходит её сообщением. Ключей на странице нет. */
 let ENDPOINT='';
 /* Адрес приёмника меняется, поэтому лежит в файле рядом со страницей; файла нет или он пуст — заказ уходит её сообщением. */
-async function findEndpoint(){
-  try{const r=await fetch('endpoint.json?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
-    const d=await r.json();if(d&&/^https:\/\/[a-z0-9.-]+$/.test(d.url)) ENDPOINT=d.url+'/order'}
-  catch(e){}}
+async function findEndpoint(){                                         // сперва прямо из хранилища: файл рядом со страницей узнаёт новый адрес на минуту позже
+  const ask=async(u,h)=>{const c=new AbortController(), t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(u+Date.now(),{cache:'no-store',headers:h||{},signal:c.signal});if(!r.ok) return '';const d=await r.json();return d&&/^https:\/\/[a-z0-9.-]+$/.test(d.url)?d.url+'/order':''}catch(e){return ''}finally{clearTimeout(t)}};
+  const near=ask('endpoint.json?t=');
+  ENDPOINT=await ask('https://api.github.com/repos/zaibalistudio/dlya-tebya/contents/endpoint.json?ref=main&t=',{Accept:'application/vnd.github.raw+json'})||await near||ENDPOINT}
 const EP=findEndpoint();
-const SEND_TIMEOUT=8000;
+const SEND_TIMEOUT=15000, TRIES=4, REST=[700,4000,10000];             // связь бывает слабой: до четырёх попыток, id заказа один
 
 (async()=>{
 const $=s=>document.querySelector(s), app=$('#app'), stage=$('#stage'), home=$('#home'), back=$('#back'), num=$('#num'), mute=$('#mute');
@@ -712,15 +712,15 @@ async function bagBill(dir){
 function order(){const o={};for(const l of lines()) o[l.label]=l.items;
   const r={p:name,order:o,text:textOf(),id:newId(),at:new Date().toISOString()};if(K) r.k=K;
   return r}
-async function once(body){                                             // одна попытка, 8 секунд
+async function once(body){                                             // одна попытка
   const c=new AbortController(), t=setTimeout(()=>c.abort(),SEND_TIMEOUT);
   try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:c.signal,cache:'no-store',credentials:'omit'});
     const j=r.ok?await r.json():null;return !!(j&&j.ok===true)}
   catch(e){return false}finally{clearTimeout(t)}}
-async function post(body,onRetry){                                    // один повтор; id тот же — приёмник не задвоит
-  for(let k=0;k<2;k++){
+async function post(body,onRetry){                                    // повторы; id тот же — приёмник не задвоит
+  for(let k=0;k<TRIES;k++){
     if(await once(body)) return true;
-    if(k===0){onRetry();await Promise.all([sleep(700),findEndpoint()])}   // адрес мог смениться: перед повтором читаем его заново
+    if(k<TRIES-1){onRetry();await Promise.all([sleep(REST[k]),findEndpoint()])}   // адрес мог смениться: перед повтором читаем его заново
   }
   return false}
 const handText=o=>'Мой ужин:\n'+o.text.slice(F.head.length+1);          // то, что она пришлёт сама: без обращений и прозвищ
