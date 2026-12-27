@@ -113,8 +113,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)), calm=matchMedia('(prefers-redu
 const QS=new URLSearchParams(location.search), P='gift-772691', K=/^[A-Za-z0-9_-]{8,64}$/.test(QS.get('k')||'')?QS.get('k'):'';
 const S=[
  {f:'hibiscus',h:'Maison Crivelli',n:'Hibiscus Mahajád',d:'тот самый гибискус: сладкий, с розой и ванилью',c:'#d2452f',x:13},
- {f:'miracle',h:'Haute Fragrance Company',n:'Fly To Miracle',d:'помело, жасмин, ваниль',c:'#e79a8c',x:19},
- {f:'devil',h:'Haute Fragrance Company',n:"Devil's Intrigue",d:'чай, османтус, ваниль и дерево',c:'#7a5a9c',x:19},
+ {f:'miracle',h:'Haute Fragrance Company',n:'Fly To Miracle',d:'помело, жасмин, ваниль',c:'#e79a8c',x:24},
+ {f:'devil',h:'Haute Fragrance Company',n:"Devil's Intrigue",d:'чай, османтус, ваниль и дерево',c:'#7a5a9c',x:24},
  {f:'sherwood',h:'Memo Paris',n:'Sherwood',d:'древесный, пудровый, тёплый',c:'#b3772c',x:13},
  {f:'sintra',h:'Memo Paris',n:'Sintra',d:'белые цветы, сладкий, с цитрусом',c:'#5b93c9',x:13},
  {f:'honour',h:'Amouage',n:'Honour',d:'белые цветы',c:'#c4a566',x:20}];
@@ -185,7 +185,7 @@ let xs=null;function place(x){xs=x;const w=frame.clientWidth;S.forEach((s,k)=>{c
   if(a>=1){e.opacity=0;e.transform='translate(-50%,0) scale(.8)';s.st.style.visibility='hidden'}
   else{e.opacity=Math.max(0,1-a*1.25);e.transform=`translate(calc(-50% + ${(d*w*.62).toFixed(1)}px),0) scale(${(1-a*.16).toFixed(3)})`;s.st.style.visibility=a>.5?'hidden':''}})}
 const strips=(only,fan)=>S.forEach((s,k)=>{const q=fan?fan.indexOf(k):(k===only&&st.got.includes(k)?0:-1);s.st.classList.toggle('on',q>=0);if(fan&&q>=0) s.st.style.visibility='';
-  const b=fan?S[fan[0]].x:s.x, W=frame.clientWidth/100;s.st.style.setProperty('--x',(q<0?0:(b*.82+q*(fan&&fan.length>4?1:1.7))*W)+'px');s.st.style.setProperty('--r',(q<0?0:(fan?8:9)+q*Math.min(7,26/((fan||[]).length||1)))+'deg')});
+  const b=fan?Math.min(17,S[fan[0]].x):s.x, W=frame.clientWidth/100;s.st.style.setProperty('--x',(q<0?0:(b*.82+q*(fan&&fan.length>4?.8:1.3))*W)+'px');s.st.style.setProperty('--r',(q<0?0:(fan?8:9)+q*Math.min(4.6,20/((fan||[]).length||1)))+'deg')});
 
 /* ---------- экраны ---------- */
 let busy=false, curr=0;
