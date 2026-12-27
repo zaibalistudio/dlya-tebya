@@ -52,6 +52,22 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 .gone{animation:gone .5s ease-out forwards}@keyframes gone{to{opacity:0;filter:blur(12px);transform:translateY(-22px) scale(1.18);letter-spacing:.22em}}
 .dew{animation:dew .55s var(--ease)}@keyframes dew{from{opacity:0;filter:blur(10px);transform:scale(.94)}}
 .six{display:flex;justify-content:space-between;margin:20px 0 0;padding:0 4px}.six img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.2;transition:opacity .5s,filter .5s}.six .on{filter:none;opacity:1}
+#key{position:fixed;inset:0;z-index:9;width:100%;height:100%;pointer-events:none;visibility:hidden}#key.on{visibility:visible;pointer-events:auto}
+#key g{transform:scale(0);transition:transform .55s var(--ease)}#key.a g{transform:scale(1)}#key.b g{transform:scale(26);transition:transform 1.25s cubic-bezier(.7,0,.85,.4)}
+.locks{display:flex;gap:16px;margin:0 0 18px}.locks svg{width:20px;height:32px;overflow:visible}.locks path{fill:none;stroke:var(--dim);stroke-width:1.3;transition:fill .8s}.locks .on path{fill:var(--cream);stroke:var(--cream);filter:drop-shadow(0 0 7px #fcf4eaa0)}
+.hold{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.hold::before{content:"";position:absolute;inset:0;background:#d2452f;transform:scaleX(var(--p,0));transform-origin:0 50%}.hold span{position:relative}
+.doors{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.doors button{position:relative;display:block;width:100%;min-height:92px;padding:16px 20px 16px 64px;text-align:left;font-size:18px;line-height:1.35;background:linear-gradient(100deg,#fcf4ea26,#fcf4ea0d);box-shadow:inset 0 0 0 1px var(--hair);transition:background .4s,box-shadow .4s,opacity .4s}
+.doors svg{position:absolute;left:22px;top:50%;width:20px;height:32px;margin-top:-16px;overflow:visible}.doors path{fill:#0a0203;stroke:var(--dim);stroke-width:1.2;transition:fill .5s}
+.doors [aria-checked=true]{background:#fcf4ea33;box-shadow:inset 0 0 0 1px var(--cream)}.doors [aria-checked=true] path{fill:#ffd9a0;filter:drop-shadow(0 0 9px #ffc983)}
+.dish{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}.dish li{padding:12px 0;border-bottom:1px solid var(--hair);font-size:18px;line-height:1.35}
+.link{color:var(--cream);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--dim);display:inline-block;padding:8px 0}
+.map{position:relative;margin:16px 0 0;aspect-ratio:1/.74;overflow:hidden;background:#12060a;box-shadow:inset 0 0 0 1px var(--hair)}.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:mist 2.6s var(--ease) backwards}
+@keyframes mist{from{opacity:0;filter:blur(18px);transform:scale(1.12)}}
+.pin{position:absolute;width:0;height:0;animation:pin .9s var(--ease) backwards}.pin::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#ffc983;box-shadow:0 0 0 5px #ffc98340,0 0 26px 8px #ff9c5a80}
+.pin.me::before{background:none;box-shadow:inset 0 0 0 2px var(--cream)}.pin b{position:absolute;left:14px;top:-12px;white-space:nowrap;font:400 16px/1.4 Tenor,sans-serif;text-shadow:0 0 6px #12060a,0 0 6px #12060a,0 0 12px #12060a}.pin.l b{left:auto;right:14px}
+@keyframes pin{from{opacity:0;transform:translateY(-26px)}}@media (max-height:700px){.doors{margin-top:14px;gap:8px}.doors button{min-height:74px;padding-top:12px;padding-bottom:12px}.locks{margin-bottom:12px}.dish{margin-top:10px}.dish li{padding:8px 0}}.osm{position:absolute;right:8px;bottom:4px;font-size:12px;color:var(--dim)}
+.shops{list-style:none;margin:14px 0 0;padding:0}.shops li{padding:14px 0;border-bottom:1px solid var(--hair);animation:rise 1s var(--ease) backwards}.shops h3{margin:0;font-weight:400;font-size:20px}.shops p{margin:3px 0 0;font-size:16px}
 main{position:relative;z-index:2;max-width:460px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 10px;flex:none}
 header button{width:46px;height:46px;display:grid;place-items:center}
@@ -115,6 +131,7 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:8px 0;border:0;bo
 </head>
 <body>
 <div id="set" aria-hidden="true"><div id="frame"><div id="zoom"></div></div><div id="shade"></div><div id="dark"></div></div>
+<svg id="key" aria-hidden="true"><g><path fill="#070102" fill-rule="evenodd" d="M-4000-4000H4000V4000H-4000ZM0-62a36 36 0 0 1 17 67.500L30 74H-30L-17 5.500A36 36 0 0 1 0-62Z"/></g></svg>
 <main>
 <header><button id="back" type="button" hidden aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mute" type="button" aria-label="Выключить звук"></button></header>
 <div id="app"></div>
@@ -148,10 +165,12 @@ const today=()=>{const d=new Date();return {name:DAY[d.getDay()][0],line:DAY[d.g
 const BEG=[['Гибискус уже заварил тебе чай','Точно нет'],['Мишки надели юбки. Зря, что ли?','Всё равно нет'],['Devil\'s Intrigue что-то скрывает','Ну не знаю'],['Sherwood уже выпустил стрелу','Уже почти'],['Sintra припрятала для тебя зефир','Ещё уговаривай'],['Honour в короне ждёт королеву','']];
 /* где флаконы стоят на общем снимке (доли кадра) и что шепчут, когда их находит свет */
 const SPOT=[[.455,.42,'чай из гибискуса'],[.214,.47,'помело и чудо'],[.67,.50,'рисовое молоко'],[.71,.25,'сандал и лес'],[.30,.25,'зефир'],[.83,.46,'белые цветы']];
+const ROUTE={"gym":{"x":73.9,"y":35.4},"eat":[{"name":"Brooks","addr":"улица Липинского, 4","walk":"в том же здании, что и зал","hint":"Ближе некуда: том ям с лососем в двух шагах","dish":["Филадельфия с лососем","Том ям с лососем и креветками","Цезарь с креветками темпура","Суширрито с лососем"],"map":"https://www.google.com/maps/search/?api=1&query=48.4644184,35.0492983","side":"","x":73.1,"y":35.0},{"name":"Пастораль","addr":"улица Баррикадная, 5Д","walk":"6 минут пешком от зала","hint":"Старый особняк, том ям и креветки в темпуре","dish":["Том ям","Цезарь с креветкой","Креветка темпура","Греческий салат"],"map":"https://www.google.com/maps/search/?api=1&query=48.4627351,35.0524199","side":"l","x":86.4,"y":49.7},{"name":"Репортер","addr":"улица Баррикадная, 2","walk":"6 минут пешком от зала","hint":"Три этажа, а тартар из лосося дружит с деруном","dish":["Тартар из лосося с деруном","Цезарь с креветками","Хрустящие креветки с луковыми чипсами","Греческий салат"],"map":"https://www.google.com/maps/search/?api=1&query=48.4620654,35.0515768","side":"l","x":82.8,"y":55.5}],"shops":[{"name":"Brocard","addr":"ТРЦ Passage, проспект Яворницкого, 50","has":[],"ask":[0,1,2,3,4,5],"till":[22,22,22,22,22,22,22],"from":10,"side":"l","map":"https://www.google.com/maps/search/?api=1&query=48.4645007,35.0474159","x":65.0,"y":34.3},{"name":"Aromateque","addr":"Cascade Plaza, Екатеринославский бульвар, 1, первый этаж","has":[],"ask":[4,5],"till":[20,20,20,20,20,20,20],"from":11,"side":"l","map":"https://www.google.com/maps/search/?api=1&query=48.4604464,35.0505192","x":78.3,"y":69.6},{"name":"Belleza","addr":"улица Воскресенская, 41","has":[],"ask":[0,2,3],"till":[18,19,19,19,19,19,19],"from":9,"side":"","map":"https://www.google.com/maps/search/?api=1&query=48.4611067,35.035245","x":13.0,"y":63.9}]}, WORD='0YjQu9C10LnRhA==';
+const FROM=['От REGYM Stroom, после трени','Из дома','Скажу сама, куда подъехать'];
 const EAT=['Покушаю сразу после трени','Покушаю по дороге в магазин','Уже покушала'], ANY='Перенюхаю всё и выберу на месте', COVER=6;
 const full=s=>`${s.h} «${s.n}»`, src=i=>'i/parfum/'+(i===COVER?'cover':S[i].f)+'-set.webp';
 /* черновик живёт в телефоне: закрыла и вернулась — выбор на месте */
-const KEY='dlya-tebya:parfum'; let st={eat:-1,food:'',got:[],any:false,other:'',wish:''};
+const KEY='dlya-tebya:parfum'; let st={eat:-1,food:'',got:[],any:false,other:'',wish:'',from:-1,time:'',lk:null};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.got)) st=Object.assign(st,v,{got:v.got.filter(i=>S[i])})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
@@ -162,7 +181,7 @@ const hiss=(at,dur,f,g)=>{const t=ac.currentTime+at,b=ac.createBuffer(1,ac.sampl
   v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(q);q.connect(v);v.connect(ac.destination);s.start(t)};
 const ting=(f,g)=>{const t=ac.currentTime;[1,2.76].forEach((m,i)=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*m;v.gain.setValueAtTime(g/(i*3+1),t);v.gain.exponentialRampToValueAtTime(.0001,t+.9-i*.5);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+1)})};
 const snd=k=>{if(off) return;try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();if(ac.state!=='running') ac.resume().catch(()=>{});
-  if(k==='spray') hiss(0,.42,5200,.1);else if(k==='paper') hiss(0,.14,2600,.07);else ting(1180,.05)}catch(e){}};
+  if(k==='spray') hiss(0,.42,5200,.1);else if(k==='paper') hiss(0,.14,2600,.07);else if(k==='click'){hiss(0,.03,3400,.22);hiss(.09,.05,1500,.28)}else ting(1180,.05)}catch(e){}};
 const mute=$('#mute'), MI=()=>{mute.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z"/>${off?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/>'}</svg>`;mute.setAttribute('aria-label',off?'Включить звук':'Выключить звук')};
 MI();mute.onclick=()=>{off=!off;try{localStorage.setItem('dlya-tebya:sound',off?'off':'on')}catch(e){}MI();snd('ting')};
 
@@ -278,7 +297,7 @@ function shelf(at){back(()=>go(eat));for(let i=0;i<6;i++) load(i).then(m=>{LD[i]
   want.onclick=()=>{const i=curr;if(i>5) return;const open=()=>{if($('#shelf')===sh&&curr===i) go(()=>notes(i))};if(st.got.includes(i)){snd('paper');return open()}st.got.push(i);st.any=false;save();draw();snd('spray');spray(i);setTimeout(open,calm?0:950)};
   $('#any').onclick=()=>{st.any=!st.any;if(st.any) st.got=[];snd('paper');save();draw()};
   $('#other').oninput=e=>{st.other=e.target.value;save();draw()};
-  $('#next').onclick=()=>go(total);
+  $('#next').onclick=()=>go(where);
   onresize=()=>{if($('#shelf')===sh){sh.scrollLeft=curr*sh.clientWidth;place(curr)}};
   curr=at;sh.scrollLeft=at*sh.clientWidth;mood(at<6?at:COVER,at===6,1);move();draw();
   setTimeout(()=>{ready=true;load(at<6?at:COVER).then(()=>{if($('#shelf')===sh) move()})},1150)}
@@ -292,15 +311,21 @@ function notes(i){const s=S[i], home=()=>go(()=>shelf(i));back(home);place(null)
 
 const picks=()=>{const a=[...st.got].sort((x,y)=>x-y).map(i=>full(S[i]));if(st.other.trim()) a.push(st.other.trim());return a.length?a:[ANY]};
 const vow=()=>[st.eat>=0?EAT[st.eat]:'',st.food.trim()].filter(Boolean);
-function total(){back(()=>go(()=>shelf(curr)));place(null);strips(-1);mood(st.got.length?near():COVER,true,1.12);
-  const L=[`<li><button type="button" data-to="eat" style="--c:#8d8f6c"><small>Условие</small>${esc(vow().join(', '))}</button></li>`]
+function where(){back(()=>go(()=>shelf(curr)));place(null);strips(-1);mood(st.got.length?near():COVER,true,1.12);if(st.from<0&&st.eat===0) st.from=0;
+  app.innerHTML=`<div class="in col rise"><h2>Откуда тебя украсть?</h2><p class="dim">Маршрут держу в секрете.</p><div><ul class="pick" role="radiogroup" aria-label="Откуда забрать">${FROM.map((t,i)=>`<li><button type="button" role="radio" aria-checked="${st.from===i}" data-i="${i}"><i></i>${t}</button></li>`).join('')}</ul>
+  <label>Во сколько<input id="time" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="например, в 18:30" value="${esc(st.time)}"></label></div><div class="low"><p class="say" id="say" role="status"></p><button class="go" id="next">Дальше</button></div></div>`;
+  app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{st.from=+b.dataset.i;save();snd('ting');$('#say').textContent='';app.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+  $('#time').oninput=e=>{st.time=e.target.value;save()};$('#next').onclick=()=>{if(st.from<0){$('#say').textContent='Выбери, где тебя ждать.';return}snd('paper');go(total)}}
+const pick=()=>[FROM[st.from]||'',st.time.trim()].filter(Boolean).join(', ');
+function total(){back(()=>go(where));place(null);strips(-1);mood(st.got.length?near():COVER,true,1.12);
+  const L=[`<li><button type="button" data-to="eat" style="--c:#8d8f6c"><small>Условие</small>${esc(vow().join(', '))}</button></li>`,`<li><button type="button" data-to="where" style="--c:#6f7f8c"><small>Откуда забрать</small>${esc(pick())}</button></li>`]
    .concat([...st.got].sort((a,b)=>a-b).map(i=>`<li><button type="button" data-to="${i}" style="--c:${S[i].c}"><small>${S[i].h}</small>${esc(S[i].n)}</button></li>`));
   if(st.other.trim()) L.push(`<li><button type="button" data-to="6" style="--c:#a89a86"><small>Другой аромат</small>${esc(st.other.trim())}</button></li>`);
-  if(L.length===1) L.push(`<li><button type="button" data-to="6" style="--c:#a89a86">${ANY}</button></li>`);
+  if(L.length===2) L.push(`<li><button type="button" data-to="6" style="--c:#a89a86">${ANY}</button></li>`);
   app.innerHTML=`<div class="in col"><h2>Твой выбор</h2><p class="dim">Проверь, всё ли так. Нажми на полоску, чтобы изменить.</p><ul class="strips">${L.map((x,i)=>x.replace('<li>',`<li style="animation-delay:${i*90+100}ms">`)).join('')}</ul>
   <label>Что-нибудь ещё<textarea id="wish" rows="2" maxlength="400" placeholder="цвет коробочки, что захватить">${esc(st.wish)}</textarea></label>
   <div class="low"><p class="say" id="say" role="status"></p><button class="go" id="send">Отправить</button></div></div>`;
-  app.querySelectorAll('.strips button').forEach(b=>b.onclick=()=>{const t=b.dataset.to;go(t==='eat'?eat:()=>shelf(+t))});
+  app.querySelectorAll('.strips button').forEach(b=>b.onclick=()=>{const t=b.dataset.to;go(t==='eat'?eat:t==='where'?where:()=>shelf(+t))});
   $('#wish').oninput=e=>{st.wish=e.target.value;save()};
   $('#send').onclick=send}
 
@@ -308,27 +333,71 @@ function total(){back(()=>go(()=>shelf(curr)));place(null);strips(-1);mood(st.go
 let EP='', HEAD='Выбор: за парфюмом';
 const find=async()=>{try{const r=await fetch('endpoint.json?t='+Date.now(),{cache:'no-store'}), d=await r.json();if(/^https:\/\/[a-z0-9.-]+$/.test(d.url)) EP=d.url+'/order'}catch(e){}};
 const ready=Promise.all([find(),fetch('p/'+P+'.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{HEAD=d.final.head||HEAD}).catch(()=>{})]);
-const bodyText=()=>{const w=st.wish.trim();const d=today();return `${d.name}, ${d.date}. Условие: ${vow().join(', ')}; хочу послушать: ${picks().join(', ')}${w?'; ещё: '+w:''}.`};
-const order=()=>{const d=today(), o={'Когда':[d.name+', '+d.date],'Условие':vow(),'Хочу послушать':picks()};if(st.wish.trim()) o['Пожелание']=[st.wish.trim()];
+const bodyText=()=>{const w=st.wish.trim();const d=today();return `${d.name}, ${d.date}. Забрать: ${pick()}. Условие: ${vow().join(', ')}; хочу послушать: ${picks().join(', ')}${w?'; ещё: '+w:''}.`};
+const order=()=>{const d=today(), o={'Когда':[d.name+', '+d.date],'Забрать':[pick()],'Условие':vow(),'Хочу послушать':picks()};if(st.wish.trim()) o['Пожелание']=[st.wish.trim()];
   const r={p:P,order:o,text:HEAD+'\n'+bodyText(),id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),at:new Date().toISOString()};if(K) r.k=K;return r};
 async function once(b){const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
   try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,signal:c.signal,cache:'no-store',credentials:'omit'}), j=r.ok?await r.json():null;return !!(j&&j.ok===true)}catch(e){return false}finally{clearTimeout(t)}}
 async function post(o){const b=JSON.stringify(o);for(let k=0;k<2;k++){if(EP&&await once(b)) return true;if(!k){const s=$('#say');if(s) s.textContent='Не прошло с первого раза, пробую ещё.';await Promise.all([sleep(700),find()])}}return false}
 async function send(){if(busy) return;const b=$('#send'), o=order();busy=true;b.disabled=true;b.textContent='Отправляю…';await ready;const ok=await post(o);busy=false;
-  if(ok) go(()=>done(o));else go(()=>hand(o,true))}
+  if(ok) opened(o);else go(()=>hand(o,true))}
+/* ---------- три замка: виден только следующий шаг; где остановилась, помнит телефон ---------- */
+const HOLE='M10 1a8 8 0 0 1 3.800 15L17 31H3L6.200 16A8 8 0 0 1 10 1Z', hole=()=>`<svg viewBox="0 0 20 32" aria-hidden="true"><path d="${HOLE}"/></svg>`;
+const locks=n=>`<div class="locks" role="img" aria-label="Открыто замков: ${n} из 3">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">${hole()}</span>`).join('')}</div>`;
+const KEYS=$('#key');
+/* замочная скважина: сперва темно, потом сквозь неё виден следующий экран, потом она раскрывается во весь экран */
+async function unlock(fn){if(busy) return;busy=true;if(calm){scrollTo(0,0);fn();busy=false;return}
+  KEYS.setAttribute('viewBox',`${-innerWidth/2} ${-innerHeight*.42} ${innerWidth} ${innerHeight}`);KEYS.setAttribute('class','on');snd('click');app.classList.add('out');await sleep(260);scrollTo(0,0);fn();app.classList.remove('out');
+  KEYS.setAttribute('class','on a');await sleep(1000);snd('click');KEYS.setAttribute('class','on a b');await sleep(1150);KEYS.setAttribute('class','');busy=false}
+const step=n=>{st.lk={...(st.lk||{}),n,at:Date.now()};save()};
+/* шефу по ходу: закончила, какую дверь открыла, ждёт слово. Не ушло — вечер от этого не встаёт */
+const tell=t=>ready.then(()=>post({...order(),text:t})).catch(()=>false);
+const opened=o=>{st.lk={n:1,at:Date.now(),o};save();unlock(()=>done(o))};
+function hold(b,fn){let t=0,raf=0,ok=false;const stop=e=>{cancelAnimationFrame(raf);if(!ok&&t&&e.type==='pointerup'&&performance.now()-t>=1300){ok=true;b.style.setProperty('--p',1);fn();return}t=0;if(!ok) b.style.setProperty('--p',0)};
+  const run=()=>{const p=Math.min(1,(performance.now()-t)/1300);b.style.setProperty('--p',p);if(p===1){ok=true;fn();return}raf=requestAnimationFrame(run)};
+  b.onpointerdown=e=>{if(ok) return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}t=performance.now();snd('ting');run()};b.onpointerup=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+  b.onkeydown=e=>{if(!ok&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ok=true;fn()}}}
 function done(o){back(null);const g=[...st.got].sort((a,b)=>a-b), i=g.length?g[0]:0;mood(i,false,1);place(i);strips(-1);
-  setTimeout(()=>{if(!$('#more')) return;zoom.style.transform='scale(1.05)';snd('spray');spray(i);strips(-1,g)},700);
-  app.innerHTML=`<div class="in low rise"><h1>Договорились</h1><p>Сначала покушать, потом за парфюмом. До встречи сегодня.</p>
-  <div class="acts"><button class="go" id="more">Посмотреть ещё раз</button><button class="alt" id="again">Не дошло? Отправить самой</button></div></div>`;
-  $('#more').onclick=()=>go(()=>shelf(0));$('#again').onclick=()=>go(()=>hand(o))}
-function hand(o,failed){back(()=>go(total));place(null);strips(-1);mood(near(),true,1.12);const t='За парфюмом:\n'+bodyText();
+  setTimeout(()=>{if(!$('#again')) return;zoom.style.transform='scale(1.05)';spray(i);strips(-1,g)},1500);
+  const T=[['Второй откроется после трени.','Треня закончилась'],['Второй откроется, когда проголодаешься.','Я проголодалась'],['Второй ты уже открыла: покушала сама.','Что дальше']][st.eat]||['Второй откроется, когда проголодаешься.','Я проголодалась'];
+  app.innerHTML=`<div class="in low rise">${locks(1)}<h1>Первый открыт</h1><p>${T[0]} Держи кнопку, пока не щёлкнет.</p><div class="acts"><button class="go hold" id="more"><span>${T[1]}</span></button><button class="alt" id="again">Не дошло? Отправить самой</button></div></div>`;
+  hold($('#more'),()=>{if(st.eat===2){step(3);tell('Дима, она уже покушала и ждёт слово.\nСлово для последнего замка: '+word());unlock(ask)}else{step(2);tell('Дима, '+(st.eat===0?'треня закончилась':'она проголодалась')+'. Забрать: '+pick()+'.\nСейчас выбирает одну из трёх дверей.');unlock(doors)}});
+  $('#again').onclick=()=>go(()=>hand(o))}
+const word=()=>new TextDecoder().decode(Uint8Array.from(atob(WORD),c=>c.charCodeAt(0)));
+function doors(){back(null);place(null);strips(-1);mood(COVER,true,1.12);let k=-1;
+  app.innerHTML=`<div class="in col">${locks(1)}<h2>Три двери. Открыть можно одну</h2><p class="dim">За каждой вкусно. Названий не скажу.</p><ul class="doors" role="radiogroup" aria-label="Двери">${ROUTE.eat.map((e,i)=>`<li><button type="button" role="radio" aria-checked="false" data-i="${i}">${hole()}${esc(e.hint)}</button></li>`).join('')}</ul>
+  <div class="low"><p class="say" id="say" role="status"></p><button class="go hold" id="open"><span>Держи, чтобы открыть</span></button></div></div>`;
+  const D=[...app.querySelectorAll('.doors button')];D.forEach(b=>b.onclick=()=>{k=+b.dataset.i;snd('ting');$('#say').textContent='';D.forEach(x=>x.setAttribute('aria-checked',x===b))});
+  const arm=()=>hold($('#open'),()=>{if(k<0){$('#say').textContent='Сначала выбери дверь.';$('#open').style.setProperty('--p',0);arm();return}const e=ROUTE.eat[k];st.lk={...st.lk,door:k};step(2.5);tell(`Дима, дверь открыта: ${e.name}, ${e.addr}.\nНазвание она уже видит.`);unlock(table)});arm()}
+function table(){back(null);place(null);strips(-1);mood(st.got.length?near():COVER,true,1.12);const e=ROUTE.eat[(st.lk||{}).door||0];
+  app.innerHTML=`<div class="in col">${locks(2)}<h2>${esc(e.name)}</h2><p class="dim">${esc(e.addr)}, ${esc(e.walk)}</p><a class="link" href="${esc(e.map)}" target="_blank" rel="noopener">Показать на карте</a><p>Тебе здесь понравится:</p><ul class="dish">${e.dish.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="low"><p class="say">Последний замок откроется, когда тарелка опустеет.</p><button class="go hold" id="ate"><span>Я покушала</span></button></div></div>`;
+  hold($('#ate'),()=>{step(3);tell('Дима, она покушала и ждёт слово.\nСлово для последнего замка: '+word());go(ask)})}
+function ask(){back(null);place(null);strips(-1);mood(COVER,true,1.12);night(false);
+  app.innerHTML=`<div class="in col">${locks(2)}<h2>Последний замок открывает слово</h2><p>Его знает только Дима. Покажи ему пустую тарелку и спроси.</p><label>Слово<input id="word" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></label><div class="low"><p class="say" id="say" role="status"></p><button class="go" id="try">Открыть</button></div></div>`;
+  const ok=()=>{const w=$('#word').value.toLowerCase().replace(/[^а-яё]/g,'');if(w===word()){step(4);$('#word').blur();unlock(shops);return}snd('paper');$('#say').textContent=w?'Не то слово. Спроси ещё раз.':'Сначала спроси слово.'};
+  $('#try').onclick=ok;$('#word').onkeydown=e=>{if(e.key==='Enter') ok()}}
+/* карта: улицы проступают из тумана, потом по одной загораются парфюмерные */
+function shops(){back(null);place(null);strips(-1);mood(COVER,true,1.12);const d=(st.lk||{}).door, me=d===undefined?ROUTE.gym:ROUTE.eat[d], want=st.got.length?[...st.got].sort((a,b)=>a-b):[0,1,2,3,4,5];
+  const near3=ROUTE.shops.filter(x=>want.some(k=>x.has.includes(k)||x.ask.includes(k))), T=new Date(), hr=T.getHours()+T.getMinutes()/60, st8=x=>hr<x.from?`Откроется в ${x.from}:00`:hr<x.till[T.getDay()]?`Сегодня до ${x.till[T.getDay()]}:00`:'Сегодня уже закрыто';
+  const pin=(q,t,c,i)=>`<span class="pin ${c} ${q.side||''}" style="left:${q.x}%;top:${q.y}%;animation-delay:${i}s"><b>${esc(t)}</b></span>`;
+  app.innerHTML=`<div class="in col">${locks(3)}<h2>Вот где они прячутся</h2><div class="map" role="img" aria-label="Карта: ${near3.map(x=>esc(x.name)).join(', ')}"><img src="i/parfum/map.svg" alt="">${pin(me,'ты здесь','me',1.2)}${near3.map((x,i)=>pin(x,x.name,'',1.9+i*.6)).join('')}<span class="osm">© OpenStreetMap</span></div>
+  <ul class="shops">${near3.map((x,i)=>{const yes=want.filter(k=>x.has.includes(k)).map(k=>S[k].n),may=want.filter(k=>x.ask.includes(k)).map(k=>S[k].n);return `<li style="animation-delay:${2.2+i*.6}s"><h3>${esc(x.name)}</h3><p class="dim">${esc(x.addr)}</p><p class="dim">${st8(x)}</p>${yes.length?`<p>Здесь ждёт: ${esc(yes.join(', '))}</p>`:''}${may.length?`<p>Спросим: ${esc(may.join(', '))}</p>`:''}<a class="link" href="${esc(x.map)}" target="_blank" rel="noopener">Как дойти</a></li>`}).join('')}</ul>
+  <div class="low"><p class="say">Который твой, решает твоё запястье.</p><button class="go" id="notes">Вспомнить ароматы</button></div></div>`;
+  near3.forEach((x,i)=>setTimeout(()=>{if($('#notes')) snd('ting')},1900+i*600));$('#notes').onclick=()=>go(()=>look(want[0]))}
+/* после карты: те же ноты, но без списка и отправки */
+function look(i){const W=st.got.length?[...st.got].sort((a,b)=>a-b):[0,1,2,3,4,5], j=W.indexOf(i);notes(i);back(()=>go(shops));const n=W[(j+1)%W.length];$('.row').innerHTML=`<button type="button" class="alt" id="home">К карте</button><button type="button" class="go" id="drop">Следующий</button>`;$('#home').onclick=()=>go(shops);$('#drop').onclick=()=>go(()=>look(n));if(W.length<2) $('#drop').style.visibility='hidden'}
+/* вернулась по той же ссылке: продолжаем с того же замка, через 14 часов вечер начинается заново */
+function resume(){const l=st.lk;if(!l||!l.n||Date.now()-l.at>14*36e5){st.lk=null;return false}const f={1:()=>done(l.o||order()),2:doors,2.5:table,3:ask,4:shops}[l.n];if(!f) return false;f();return true}
+
+function hand(o,failed){back(()=>go(st.lk&&st.lk.n===1?()=>done(o):total));place(null);strips(-1);mood(near(),true,1.12);const t='За парфюмом:\n'+bodyText();
   app.innerHTML=`<div class="in"><h2>${failed?'Выбор не дошёл':'Отправить сообщением'}</h2><p class="dim">${failed?'Связь подвела. Всё собрано: пришли мне выбор сообщением.':'Всё собрано, осталось прислать мне.'}</p><div class="copy" id="txt">${esc(t)}</div>
   <div class="acts">${navigator.share?'<button class="go" id="sh">Отправить сообщением</button>':''}<button class="alt" id="tg">Открыть Telegram</button><button class="alt" id="cp">Скопировать текст</button><button class="alt" id="re">Попробовать ещё раз</button></div><p class="say" id="say" role="status"></p></div>`;
-  if($('#sh')) $('#sh').onclick=async()=>{try{await navigator.share({text:t});go(()=>done(o))}catch(e){}};
+  if($('#sh')) $('#sh').onclick=async()=>{try{await navigator.share({text:t});opened(o)}catch(e){}};
   $('#tg').onclick=()=>{location.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent(t)};
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#cp').textContent='Скопировано'}catch(e){getSelection().selectAllChildren($('#txt'));$('#say').textContent='Текст выделен: скопируй его и пришли мне.'}};
-  $('#re').onclick=async()=>{const b=$('#re');b.disabled=true;b.textContent='Отправляю…';const ok=await post(o);if(ok) return go(()=>done(o));b.disabled=false;b.textContent='Попробовать ещё раз';$('#say').textContent='Снова не дошло. Отправь сообщением, это надёжнее.'}}
-cover();if(!GLX) flat();
+  $('#re').onclick=async()=>{const b=$('#re');b.disabled=true;b.textContent='Отправляю…';const ok=await post(o);if(ok) return opened(o);b.disabled=false;b.textContent='Попробовать ещё раз';$('#say').textContent='Снова не дошло. Отправь сообщением, это надёжнее.'}}
+if(!resume()) cover();if(!GLX) flat();
 })();
 </script>
 </body>
