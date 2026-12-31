@@ -139,7 +139,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:44
 .open .peek{transform:none;opacity:1}
 .open .bite{opacity:1;transform:rotate(-10deg)}.open .bite:nth-of-type(2){transform:rotate(12deg)}.open .bite:nth-of-type(3){transform:rotate(4deg)}
 .cover .txt{animation:rise .5s .45s var(--ease) backwards}
-.cover .txt p{margin-top:14px;max-width:20em;color:var(--dim)}
+.cover .txt p{margin-top:14px;max-width:20em;color:var(--dim);text-wrap:pretty}
 .cover .acts{display:flex;flex-direction:column;gap:12px;margin-top:20px;animation:rise .5s .6s var(--ease) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
@@ -750,8 +750,8 @@ async function step(dir){
   const id=path[pos], s=stepOf(id);seen.add(id);progress();at='step';spot={k:'step'};
   const sel=()=>ans[id]||[];
   let h=`<header class="q"><h2>${esc(s.q)}</h2>${s.hint?`<p class="hand">${esc(s.hint)}</p>`:''}</header>`;
-  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${/^i\/[\w\/-]+\.jpg$/.test(o.img||'')?`<span class="e ph" aria-hidden="true"><img src="${o.img}" width="72" height="88" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e)}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:`<span class="e" aria-hidden="true">${o.e||ico.spark}</span>`}<span class="n"><span class="tx">${esc(o.t)}</span>${o.d?`<small class="sub2">${esc(o.d)}</small>`:''}</span></button></li>`).join('')
-    +(s.any?`<li style="animation-delay:${Math.min(s.options.length,10)*28+90}ms"><button class="it any" data-any="1" data-k="23" aria-pressed="false"><span class="e" aria-hidden="true">${ico.spark}</span><span class="n"><span class="tx">${esc(s.any)}</span></span></button></li>`:'')+'</ul>'}
+  if(s.options){h+='<ul class="menu">'+s.options.map((o,i)=>`<li style="animation-delay:${Math.min(i,9)*28+90}ms"><button class="it" data-i="${i}" data-k="${i+1}" aria-pressed="false">${/^i\/[\w\/-]+\.jpg$/.test(o.img||'')?`<span class="e ph" aria-hidden="true"><img src="${o.img}" width="72" height="88" alt="" data-e="${esc(o.e||'')}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:dishOf(o)?`<span class="e k" aria-hidden="true"><img src="plates/kitchen-${dishOf(o)}.webp" alt="" data-e="${esc(o.e||'')}" onerror="const p=this.parentNode;p.className='e';p.textContent=this.dataset.e"></span>`:o.e?`<span class="e" aria-hidden="true">${o.e}</span>`:''}<span class="n"><span class="tx">${esc(o.t)}</span>${o.d?`<small class="sub2">${esc(o.d)}</small>`:''}</span></button></li>`).join('')
+    +(s.any?`<li style="animation-delay:${Math.min(s.options.length,10)*28+90}ms"><button class="it any" data-any="1" data-k="23" aria-pressed="false">${s.options.some(o=>o.e||o.img||dishOf(o))?'<span class="e" aria-hidden="true"></span>':''}<span class="n"><span class="tx">${esc(s.any)}</span></span></button></li>`:'')+'</ul>'}
   if(s.own) h+=`<label class="own">${esc(s.own)}<${s.long?'textarea rows="3"':'input enterkeyhint="done"'} id="own" maxlength="140" autocomplete="off" placeholder="${esc(s.ph||'')}">${s.long?'</textarea>':''}</label>`;
   const tips=FOOD&&id==='place'&&!!s.own;                               // вписала место, которое уже оценивала, — напомнить оценку
   if(tips) h+='<p class="hand memo" id="memo" role="status" aria-live="polite"></p>';
